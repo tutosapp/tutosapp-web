@@ -282,7 +282,7 @@ const apps = [
       { usd: 2.99, en: '20 credits', es: '20 créditos' },
       { usd: 6.99, en: '50 credits', es: '50 créditos' },
     ],
-    legal: { privacy: '2026-11-25', terms: '2026-11-29', support: '2026-11-17' },
+    legal: { privacy: '2026-11-25', terms: '2026-11-29', support: '2026-11-29' },
     look: 'panels',
     shotSize: [540, 960],
     shots: (lang) => ['01-result', '02-match', '04-rewrite', '06-share'].map((f) => `assets/img/resume-roast/${lang}-${f}.jpg`),
@@ -422,7 +422,7 @@ const apps = [
       { usd: 0.99, en: '1 full interview', es: '1 entrevista completa' },
       { usd: 1.99, en: '3 full interviews', es: '3 entrevistas completas' },
     ],
-    legal: { privacy: '2026-11-25', terms: '2026-11-29' },
+    legal: { privacy: '2026-11-29', terms: '2026-11-29' },
     look: 'phone',
     shotSize: [441, 960],
     shots: (lang) =>
