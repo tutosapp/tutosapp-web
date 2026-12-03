@@ -134,7 +134,7 @@ const apps = [
     // Public in production on the App Store (since 2026-11-12) and on Google Play (2026-11-26, Colombia).
     stores: { appStore: { status: 'live', url: APP_STORE('6832288734') }, play: { status: 'live', url: PLAY('co.ojito.ojito') } },
     category: 'FoodAndDrinkApplication',
-    legal: { privacy: '2026-11-29', terms: '2026-11-29', support: '2026-11-25' },
+    legal: { privacy: '2026-12-03', terms: '2026-11-29', support: '2026-11-25' },
     look: 'panels',
     shotSize: [540, 960],
     shots: (lang) =>
