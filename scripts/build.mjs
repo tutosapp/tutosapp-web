@@ -94,7 +94,8 @@ const LEGAL_SLUGS = {
 //   pages), fonts (extra fonts its page preloads), decor ('scan', 'embers' or 'wave' behind the
 //   phone), shots and shotSize (store screenshots for its gallery; without them the gallery shows
 //   its screens), feature (the screen next to its first benefit; the last screen otherwise), floats
-//   (labels around the phone), ticker, prices, version and os.
+//   (labels around the phone), ticker, prices, version and os. And, in a language, instagram ([line,
+//   handle]): a link to the INSTAGRAM account under the closing and in the footer of its pages.
 // prices: the launch prices, the same on Google Play and the App Store, in US dollars, shown on the
 // app page, its FAQ and its structured data, labeled as launch prices until LAUNCH_PRICE_UNTIL.
 // A build after that date drops the label and priceValidUntil; --check fails until it is extended or removed.
