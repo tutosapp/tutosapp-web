@@ -1588,6 +1588,17 @@ h2 em {
   max-width: 36em;
 }
 
+.cta-band .insta {
+  margin: 20px 0 0;
+  font-size: 0.95rem;
+}
+
+.cta-band .insta .inline-link {
+  display: inline-block;
+  padding-block: 12px;
+  color: inherit;
+}
+
 .cta-band .app-icon {
   box-shadow: 0 0 0 1px rgb(255 255 255 / 18%), 0 20px 60px -6px rgb(255 255 255 / 25%);
 }

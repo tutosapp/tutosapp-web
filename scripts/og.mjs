@@ -3,7 +3,8 @@
 // services-en.jpg, 1200 × 630) from the same data as the site:
 // each page's eyebrow and headline, and one icon per app. It also draws the images of any app that
 // does not have its own yet (og/<id>-es.jpg and -en.jpg: its icon, name, tagline and headline, in
-// its color); an app's existing images are kept.
+// its color); an app's existing images are kept, so delete them first to redraw them after changing
+// its name, tagline or headline.
 // Run it after changing either headline or the app list:  npm run og
 // Needs the dev dependencies (npm ci) and Google Chrome.
 import { existsSync, writeFileSync, rmSync, mkdtempSync } from 'node:fs';
