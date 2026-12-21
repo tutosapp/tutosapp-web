@@ -33,6 +33,8 @@ const PLAY = (id) => `https://play.google.com/store/apps/details?id=${id}`;
 const APP_STORE = (id) => `https://apps.apple.com/app/id${id}`;
 const mailto = (subject, body) =>
   `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
+// The Instagram account for the job-search apps (Resume Roast and Roast Interview).
+const INSTAGRAM = 'https://www.instagram.com/paraquetellamen/';
 const whatsapp = (text) => `https://wa.me/?text=${encodeURIComponent(text)}`;
 // The company WhatsApp, for the services page: a chat with Tutos App with the message ready.
 const WHATSAPP = '573504958312';
@@ -336,6 +338,7 @@ const apps = [
       notify: mailto('Resume Roast for iPhone', 'Hi, please let me know when Resume Roast is on the App Store.'),
       closing: ['Stop guessing *what your resume is missing*.', 'Get Resume Roast on Google Play and see your first verdict in seconds.'],
       share: 'Resume Roast gives your resume an honest score and tells you how to fix it.',
+      instagram: ['Tips to get called back, on Instagram:', '@paraquetellamen'],
       work: {
         shows: 'Document AI and scoring',
         claim: 'Gives your resume an honest score and tells you what to change for the job you want.',
@@ -347,58 +350,60 @@ const apps = [
       },
     },
     es: {
-      category: 'Análisis de CV con IA',
-      for: 'Para quienes buscan trabajo y quieren la verdad sobre su CV',
-      title: 'Resume Roast: análisis de CV con IA',
+      category: 'Revisión de hoja de vida con IA',
+      for: 'Para quienes mandan hojas de vida y no los llaman',
+      title: 'Resume Roast: por qué no te llaman, revisa tu hoja de vida con IA',
       description:
-        'Análisis de CV con IA, sin filtros. Puntaje de 0 a 100, compáralo con la vacante, arréglalo y expórtalo en un PDF que leen los filtros (ATS).',
-      headline: 'Tu CV, *sin filtros*.',
+        '¿Mandas hojas de vida y no te llaman? Resume Roast te dice por qué: puntaje de 0 a 100, compárala con la vacante, arréglala y descárgala en un PDF que leen los filtros (ATS).',
+      headline: '¿Mandas hojas de vida y *no te llaman*?',
       lead:
-        'La IA que te dice lo que los reclutadores solo piensan. Pega tu CV, o sube un PDF, un Word o una foto, y recibe un veredicto honesto en segundos. Con humor cuando ayuda, nunca cruel, siempre útil.',
-      pitch: 'La IA que te dice lo que los reclutadores solo piensan.',
-      highlights: ['Puntaje sobre 100 y las red flags', 'Compáralo con una vacante real y reescríbelo', 'Exporta un PDF que leen los filtros (ATS)'],
-      floats: [['Puntaje sobre 100'], ['Red flags'], ['PDF para ATS']],
+        'Antes que el reclutador, la lee Resume Roast y te dice la verdad: qué le sobra, qué le falta y qué cambiar para la vacante. Pégala o súbela y en segundos tienes tu puntaje. Con humor, nunca cruel.',
+      pitch: 'Antes de mandarla otra vez, mira por qué no te llaman.',
+      highlights: ['Puntaje sobre 100 y lo que espanta al reclutador', 'Compárala con una vacante real y reescríbela', 'Descárgala en un PDF que leen los filtros (ATS)'],
+      floats: [['Puntaje sobre 100'], ['Lo que te frena'], ['PDF para ATS']],
       tabs: [
-        ['Veredicto', 'fair', 'Resume Roast le da 64 de 100 a un CV, con el veredicto: “Experiencia real de lanzamiento, escondida tras un ‘encargada de’.”'],
-        ['Match', 'good', 'Match con la oferta: 72 %, 3 de 5 requisitos, con lo que encaja y lo que falta.'],
-        ['Red flags', 'avoid', 'Señales de alerta: ningún resultado medible en cuatro años de trabajo, y sin enlace a LinkedIn ni portafolio.'],
-        ['Reescritura', 'good', 'El CV reescrito para la vacante, listo para copiar o exportar en PDF.'],
+        ['Veredicto', 'fair', 'Resume Roast le da 64 de 100 a una hoja de vida, con el veredicto: “Experiencia real de lanzamiento, escondida tras un ‘encargada de’.”'],
+        ['Vacante', 'good', 'Qué tanto encajas con la oferta: 72 %, 3 de 5 requisitos, con lo que encaja y lo que falta.'],
+        ['Lo que te frena', 'avoid', 'Lo que la frena: ningún resultado medible en cuatro años de trabajo, y sin enlace a LinkedIn ni portafolio.'],
+        ['Reescritura', 'good', 'La hoja de vida reescrita para la vacante, lista para copiar o descargar en PDF.'],
       ],
-      featureAlt: 'Las señales de alerta que Resume Roast encontró en un CV, con el botón para reescribirlo.',
+      featureAlt: 'Lo que le frena las llamadas a una hoja de vida según Resume Roast, con el botón para reescribirla.',
       navCta: 'Descargar',
-      ticker: ['Sin filtros', 'Puntaje sobre 100', 'Red flags', 'Match con la vacante', 'PDF para ATS', 'Sin suscripción'],
-      shotAlt: ['Un puntaje honesto con el veredicto', 'Qué tanto encaja el CV con la vacante', 'El CV reescrito para la vacante', 'Una tarjeta para compartir sin datos personales'],
+      ticker: ['Que te llamen', 'Puntaje sobre 100', 'Lo que te frena', 'Compárala con la vacante', 'PDF para ATS', 'Sin suscripción'],
+      shotAlt: ['Un puntaje honesto con el veredicto', 'Qué tanto encaja tu hoja de vida con la vacante', 'La hoja de vida reescrita para la vacante', 'Una tarjeta para compartir sin datos personales'],
       benefits: [
-        ['gauge', 'Un puntaje honesto', 'Puntaje sobre 100 con detalle por sección, y las red flags que un reclutador ve en segundos.'],
-        ['target', 'Compáralo con una vacante real', 'Pega la oferta y mira qué encaja, qué falta, y reescribe tu CV para esa vacante. Nunca inventa experiencia.'],
-        ['file', 'Un PDF que pasa los filtros', 'Exporta un PDF con texto seleccionable que leen los sistemas de selección (ATS), con tres plantillas modernas.'],
+        ['gauge', 'Un puntaje sin rodeos', 'Puntaje sobre 100 con detalle por sección, y lo que un reclutador nota en segundos y te deja fuera.'],
+        ['target', 'Compárala con una vacante real', 'Pega la oferta y mira qué encaja y qué falta, y reescribe tu hoja de vida para esa vacante. Nunca inventa experiencia.'],
+        ['file', 'Un PDF que pasa los filtros', 'Descarga un PDF con texto seleccionable que leen los sistemas de selección (ATS), con tres plantillas modernas.'],
         ['coin', 'Sin suscripción', 'Tus primeros 3 créditos son gratis. Un crédito es un análisis o una reescritura. ¿Necesitas más? Compras un paquete una vez, sin cuenta.'],
       ],
       steps: [
-        ['Pega o sube tu CV', 'Texto, PDF, Word o una foto. En Android son tres pasos guiados: tu CV, un puesto o una oferta si la tienes, y una revisión con el costo en créditos antes de empezar.'],
-        ['Recibe el veredicto', 'Puntaje sobre 100, detalle por sección y las red flags. Con la oferta, ves también qué tanto encajas.'],
-        ['Arréglalo y expórtalo', 'Reescribe tu CV para esa vacante, sin inventar nada, y descárgalo en un PDF que leen los filtros.'],
+        ['Pega o sube tu hoja de vida', 'Texto, PDF, Word o una foto. En Android son tres pasos guiados: tu hoja de vida, un puesto o una oferta si la tienes, y una revisión con el costo en créditos antes de empezar.'],
+        ['Mira por qué no te llaman', 'Puntaje sobre 100, detalle por sección y lo que más te frena. Con la oferta, ves también qué tanto encajas.'],
+        ['Arréglala y descárgala', 'Reescribe tu hoja de vida para esa vacante, sin inventar nada, y descárgala en un PDF que leen los filtros.'],
       ],
       faq: [
         ['¿Cuánto cuesta?', 'Empiezas con 3 créditos gratis. Un crédito es un análisis o una reescritura, y si la IA falla te lo devolvemos. ¿Necesitas más? Compras un paquete una sola vez: sin suscripción, sin anuncios y sin cuenta.', 'prices'],
+        ['¿Me van a llamar si la arreglo?', 'Eso no lo puede prometer nadie. Lo que sí hace Resume Roast es decirte qué le sobra y qué le falta a tu hoja de vida para la vacante, para que la mandes mejor que antes.'],
         ['¿La IA inventa experiencia?', 'No. La reescritura ordena y mejora lo que ya tienes para esa vacante, pero nunca inventa trabajos, cargos ni experiencia.'],
-        ['¿Qué pasa con mi CV?', 'Para analizarlo, el texto de tu CV pasa por nuestro servidor y por un proveedor de inteligencia artificial, y el texto en sí no se guarda. En Android, el resultado terminado se guarda 24 horas en nuestro servidor, asociado a tu dispositivo mediante un hash del identificador, para que puedas recuperar un análisis que ya pagaste si la app se cierra a mitad del proceso; después se borra. Tu historial, tu foto y tus PDF se quedan en tu celular. En Android, la app también guarda tu último CV solo en tu celular, para que lo puedas volver a usar, y lo puedes borrar, junto con el objetivo guardado con él, desde la app. Borrar es definitivo: nada de un CV borrado se vuelve a enviar ni a mostrar. Los detalles están en la política de privacidad.'],
-        ['¿En qué idiomas funciona?', 'La app está en español y en inglés, y tu CV puede salir en español, inglés, portugués, francés, italiano o alemán.'],
-        ['¿Qué es un PDF que pasa los filtros (ATS)?', 'Muchas empresas usan programas que leen tu CV antes que una persona. Resume Roast exporta un PDF con texto seleccionable que esos programas pueden leer, con tres plantillas modernas.'],
+        ['¿Qué pasa con mi hoja de vida?', 'Para analizarla, el texto de tu hoja de vida pasa por nuestro servidor y por un proveedor de inteligencia artificial, y el texto en sí no se guarda. En Android, el resultado terminado se guarda 24 horas en nuestro servidor, asociado a tu dispositivo mediante un hash del identificador, para que puedas recuperar un análisis que ya pagaste si la app se cierra a mitad del proceso; después se borra. Tu historial, tu foto y tus PDF se quedan en tu celular. En Android, la app también guarda tu última hoja de vida solo en tu celular, para que la puedas volver a usar, y la puedes borrar, junto con el objetivo guardado con ella, desde la app. Borrar es definitivo: nada de una hoja de vida borrada se vuelve a enviar ni a mostrar. Los detalles están en la política de privacidad.'],
+        ['¿En qué idiomas funciona?', 'La app está en español y en inglés, y tu hoja de vida puede salir en español, inglés, portugués, francés, italiano o alemán.'],
+        ['¿Qué es un PDF que pasa los filtros (ATS)?', 'Muchas empresas usan programas que leen tu hoja de vida antes que una persona. Resume Roast exporta un PDF con texto seleccionable que esos programas pueden leer, con tres plantillas modernas.'],
         ['¿Está en iPhone?', 'Hoy está en Google Play. La versión para iPhone viene pronto: escríbenos y te avisamos.'],
-        [`¿Qué trae la versión ${RESUME_ROAST_ANDROID_VERSION} para Android?`, 'Si la app se cierra mientras se hace tu análisis, el análisis se recupera la próxima vez que la abras y no se te cobra dos veces. Borrar tus datos guardados ahora es definitivo en todas partes: nada de un CV borrado se vuelve a enviar ni a mostrar. Una tarjeta de análisis pendiente ya no puede quedarse atascada en la pantalla de inicio, y si tu versión es muy antigua la app puede pedirte que actualices y abrir la tienda. Desde la 0.5.3, subir tu CV es un proceso guiado de tres pasos y los archivos de Word se leen bien.'],
+        [`¿Qué trae la versión ${RESUME_ROAST_ANDROID_VERSION} para Android?`, 'Si la app se cierra mientras se hace tu análisis, el análisis se recupera la próxima vez que la abras y no se te cobra dos veces. Borrar tus datos guardados ahora es definitivo en todas partes: nada de una hoja de vida borrada se vuelve a enviar ni a mostrar. Una tarjeta de análisis pendiente ya no puede quedarse atascada en la pantalla de inicio, y si tu versión es muy antigua la app puede pedirte que actualices y abrir la tienda. Desde la 0.5.3, subir tu hoja de vida es un proceso guiado de tres pasos y los archivos de Word se leen bien.'],
       ],
       notifyLabel: '¿Tienes iPhone? Te avisamos',
       notify: mailto('Resume Roast para iPhone', 'Hola, avísenme cuando Resume Roast esté en App Store.'),
-      closing: ['Deja de adivinar *qué le falta a tu CV*.', 'Descarga Resume Roast en Google Play y recibe tu primer veredicto en segundos.'],
-      share: 'Resume Roast le pone un puntaje honesto a tu CV y te dice cómo mejorarlo.',
+      closing: ['Antes de mandarla otra vez, *revísala*.', 'Descarga Resume Roast en Google Play y mira en segundos qué le falta a tu hoja de vida.'],
+      share: 'Resume Roast te dice por qué no te llaman: le pone puntaje a tu hoja de vida y te cuenta cómo mejorarla.',
+      instagram: ['Tips para que te llamen, en Instagram:', '@paraquetellamen'],
       work: {
         shows: 'IA de documentos y puntaje',
-        claim: 'Le pone un puntaje honesto a tu CV y te dice qué cambiarle para la vacante que quieres.',
-        problem: 'Quien busca trabajo casi nunca sabe por qué su CV no pasa los filtros ni qué cambiarle.',
-        built: 'Una app que lee un CV en texto, PDF, Word o foto, le pone un puntaje sobre 100, lo compara con una vacante y lo reescribe sin inventar nada, con un PDF que leen los filtros (ATS).',
-        ai: ['IA de documentos: lee PDF, Word y fotos', 'Puntaje y red flags con IA', 'Reescritura guiada para una vacante'],
-        story: ['Quien busca trabajo casi nunca sabe por qué su CV no pasa los filtros.', 'Una app que lee el CV, le pone un puntaje sobre 100 y lo reescribe para la vacante, sin inventar nada.'],
+        claim: 'Le pone puntaje a tu hoja de vida, te dice por qué no te llaman y qué cambiarle para la vacante que quieres.',
+        problem: 'Quien busca trabajo casi nunca sabe por qué no lo llaman ni qué cambiarle a su hoja de vida.',
+        built: 'Una app que lee una hoja de vida en texto, PDF, Word o foto, le pone un puntaje sobre 100, la compara con una vacante y la reescribe sin inventar nada, con un PDF que leen los filtros (ATS).',
+        ai: ['IA de documentos: lee PDF, Word y fotos', 'Puntaje y señales de alerta con IA', 'Reescritura guiada para una vacante'],
+        story: ['Mandas hojas de vida y no te llaman, y nadie te dice por qué.', 'Una app que lee tu hoja de vida, le pone un puntaje sobre 100 y la reescribe para la vacante, sin inventar nada.'],
         took: ['IA que lee PDF, Word y fotos', 'Compras dentro de la app, sin suscripción', 'La revisión de Google para salir en Google Play'],
       },
     },
@@ -479,6 +484,7 @@ const apps = [
       ],
       closing: ['Walk into your next interview *already practiced*.', 'Get it on the App Store for iPhone or on Google Play for Android.'],
       share: 'Roast Interview: practice job interviews with an AI that tells you the truth. Now on the App Store for iPhone and Google Play for Android.',
+      instagram: ['Interview tips, on Instagram:', '@paraquetellamen'],
       work: {
         shows: 'A voice AI interviewer',
         claim: 'Practice out loud a job interview built from your resume, before the real one.',
@@ -491,52 +497,53 @@ const apps = [
     },
     es: {
       category: 'Entrevistas de práctica con IA',
-      for: 'Para quienes se preparan para una entrevista de trabajo',
-      title: 'Roast Interview: practica entrevistas con IA',
+      for: 'Para quienes los llaman a entrevista y quieren llegar listos',
+      title: 'Roast Interview: practica tu entrevista de trabajo con IA',
       description:
-        'Practica entrevistas de trabajo con una IA que te pregunta lo que esconde tu CV. Responde por escrito o en voz alta, y recibe un puntaje y un veredicto honesto.',
-      headline: 'Practica con una entrevistadora que *te dice la verdad*.',
+        '¿Te llaman y la entrevista te tumba? Practica con una IA que te pregunta lo que esconde tu hoja de vida. Responde por escrito o en voz alta, y recibe un puntaje y un veredicto honesto.',
+      headline: '¿Te llaman y la entrevista *te tumba*?',
       lead:
-        'Sube tu CV y el cargo al que aplicas. Una IA entrevistadora te hace las preguntas que te van a hacer de verdad, respondes por escrito o en voz alta, y al final recibes tu puntaje y un veredicto honesto.',
+        'Sube tu hoja de vida y el cargo al que aplicas. Una IA entrevistadora te hace las preguntas que te van a hacer de verdad, respondes por escrito o en voz alta, y al final recibes tu puntaje y un veredicto honesto. Te equivocas aquí, no en la entrevista de verdad.',
       pitch: 'Ensaya la entrevista antes de que cuente.',
-      highlights: ['Preguntas que salen de tu CV', 'Responde por escrito o en voz alta', 'Un puntaje y un veredicto para ese cargo'],
-      floats: [['Responde en voz alta', 'wave'], ['Puntaje y veredicto'], ['Preguntas desde tu CV']],
+      highlights: ['Preguntas que salen de tu hoja de vida', 'Responde por escrito o en voz alta', 'Un puntaje y un veredicto para ese cargo'],
+      floats: [['Responde en voz alta', 'wave'], ['Puntaje y veredicto'], ['Preguntas desde tu hoja de vida']],
       tabs: [
         ['La pregunta', 'ask', 'La entrevistadora pregunta: “Dices que lideraste la migración a Kubernetes. ¿Qué se rompió exactamente la primera semana y qué cambiaste por eso?”'],
         ['Tu veredicto', 'fair', 'Tu veredicto: 64 de 100, contratable con reservas, con el nivel que declaraste y tu nivel real.'],
         ['En una frase', 'good', 'El informe resume la entrevista en una frase: “Sabe más de lo que vende… y vende más de lo que midió.”'],
       ],
-      featureAlt: 'La entrevistadora pregunta por un dato del CV: “Tu CV dice que bajaste la latencia p95 un 40 %. ¿Medida dónde, contra qué línea base, y cómo sabes que no fue el hardware nuevo?”',
+      featureAlt: 'La entrevistadora pregunta por un dato de la hoja de vida: “Tu hoja de vida dice que bajaste la latencia p95 un 40 %. ¿Medida dónde, contra qué línea base, y cómo sabes que no fue el hardware nuevo?”',
       navCta: 'Descargar',
-      shotAlt: ['El informe con el puntaje y el veredicto', 'La entrevistadora hace una pregunta sobre tu CV', 'El final del informe'],
+      shotAlt: ['El informe con el puntaje y el veredicto', 'La entrevistadora hace una pregunta sobre tu hoja de vida', 'El final del informe'],
       benefits: [
-        ['spark', 'Preguntas que salen de tu CV', 'No es una lista genérica: detecta inconsistencias y te pregunta por ellas, como en una entrevista real.'],
+        ['spark', 'Preguntas que salen de tu hoja de vida', 'No es una lista genérica: detecta inconsistencias y te pregunta por ellas, como en una entrevista real.'],
         ['bolt', 'Presión que se adapta', 'Si respondes bien, sube la exigencia. Si te trabas, te ayuda a retomar.'],
         ['gauge', 'Un puntaje para ese cargo', 'Al final recibes tu puntaje, tu nivel detectado y lo que hiciste bien, medido para ese puesto.'],
         ['repeat', 'Mide tu progreso', 'Repite la entrevista con preguntas nuevas sobre los mismos temas y compara tus puntajes.'],
       ],
       steps: [
-        ['Sube tu CV', 'Pégalo o sube un PDF, un Word o una foto. Si tienes la oferta, agrégala.'],
+        ['Sube tu hoja de vida', 'Pégala o sube un PDF, un Word o una foto. Si tienes la oferta, agrégala.'],
         ['Haz la entrevista', 'Responde por escrito o en voz alta, con tiempo por respuesta. La presión se ajusta a cómo te va.'],
-        ['Recibe tu veredicto', 'Tu puntaje, tu nivel detectado y lo que hiciste bien. El informe completo suma las red flags, tu peor momento con una mejor respuesta y un plan de mejora.'],
+        ['Recibe tu veredicto', 'Tu puntaje, tu nivel detectado y lo que hiciste bien. El informe completo suma lo que te frena, tu peor momento con una mejor respuesta y un plan de mejora.'],
       ],
       faq: [
         ['¿Dónde la descargo?', 'Roast Interview ya está en App Store para iPhone y en Google Play para Android.'],
         ['¿Cuánto va a costar?', 'Cada día tienes una mini entrevista gratis de 8 preguntas, con puntaje y veredicto. Las entrevistas completas, con el informe completo, se compran una sola vez y sin suscripción.', 'prices'],
-        ['¿En qué idioma es la entrevista?', 'En español o en inglés. Por defecto sigue el idioma de tu CV, y puedes cambiarlo antes de empezar.'],
+        ['¿En qué idioma es la entrevista?', 'En español o en inglés. Por defecto sigue el idioma de tu hoja de vida, y puedes cambiarlo antes de empezar.'],
         ['¿Puedo responder hablando?', 'Sí. Respondes por escrito o con tu voz; tu voz se convierte en texto y el audio no se guarda.'],
         ['¿Necesito internet o una cuenta?', 'Necesitas internet durante la entrevista. No tienes que crear una cuenta.'],
         ['¿Qué pasa con mis datos?', 'Las sesiones de entrevista se borran a las 24 horas y puedes eliminar tus datos desde Ajustes. Los detalles están en la política de privacidad.'],
       ],
       closing: ['Llega a tu próxima entrevista *con práctica*.', 'Descárgala en App Store para iPhone o en Google Play para Android.'],
-      share: 'Roast Interview: practica entrevistas de trabajo con una IA que te dice la verdad. Ya en App Store para iPhone y Google Play para Android.',
+      share: 'Roast Interview: ensaya tu entrevista de trabajo con una IA que te dice la verdad, antes de que te tumbe la de verdad. Ya en App Store para iPhone y Google Play para Android.',
+      instagram: ['Tips para entrevistas, en Instagram:', '@paraquetellamen'],
       work: {
         shows: 'Una entrevistadora de voz con IA',
-        claim: 'Practicas en voz alta una entrevista hecha a partir de tu CV, antes de la de verdad.',
-        problem: 'Ensayar con preguntas genéricas no te prepara para las que de verdad te van a hacer.',
-        built: 'Una entrevistadora con IA que pregunta desde tu CV, ajusta la presión según tus respuestas, escucha tu voz y te da un puntaje y un veredicto para el cargo.',
+        claim: 'Ensayas en voz alta una entrevista hecha a partir de tu hoja de vida, antes de la de verdad.',
+        problem: 'Te llaman a entrevista, pero ensayar con preguntas genéricas no te prepara para las que de verdad te van a hacer.',
+        built: 'Una entrevistadora con IA que pregunta desde tu hoja de vida, ajusta la presión según tus respuestas, escucha tu voz y te da un puntaje y un veredicto para el cargo.',
         ai: ['Entrevistadora de voz con IA', 'Voz a texto, sin guardar el audio', 'Puntaje y veredicto medidos para el cargo'],
-        story: ['Las preguntas genéricas no son las que de verdad te van a hacer.', 'Una entrevistadora con IA que pregunta desde tu CV, escucha tu voz y te da un puntaje para el cargo.'],
+        story: ['Te llaman a entrevista y las preguntas que ensayaste no son las que te hacen.', 'Una entrevistadora con IA que pregunta desde tu hoja de vida, escucha tu voz y te da un puntaje para el cargo.'],
         took: ['Voz a texto, sin guardar el audio', 'Compras dentro de la app, sin suscripción', 'La revisión de Apple para salir en App Store'],
       },
     },
@@ -1458,7 +1465,7 @@ function footer({ lang, path, only, chat = 'sheet', early = false }) {
           </div>
           ${appLinks}
           <nav class="foot-legal" aria-label="${only ? `${t.legal}: ${esc(only.name)}` : t.legal}"><h2>${only ? `${t.legal} · ${esc(only.name)}` : t.legal}</h2>${legal}</nav>
-          <div><h2>${t.contact}</h2><ul><li><a href="mailto:${EMAIL}">${EMAIL}</a></li>${only ? '' : `<li><a href="${rel(path, services.paths[lang])}">${esc(services[lang].navLabel)}</a></li>`}<li><p>${COMPANY.city}</p></li></ul></div>
+          <div><h2>${t.contact}</h2><ul><li><a href="mailto:${EMAIL}">${EMAIL}</a></li>${only?.[lang]?.instagram ? `<li><a href="${INSTAGRAM}" rel="noopener">Instagram ${esc(only[lang].instagram[1])}</a></li>` : ''}${only ? '' : `<li><a href="${rel(path, services.paths[lang])}">${esc(services[lang].navLabel)}</a></li>`}<li><p>${COMPANY.city}</p></li></ul></div>
         </div>
         <div class="company">
           <p>© ${YEAR} ${COMPANY.name} · NIT ${COMPANY.nit} · ${COMPANY.city}. ${t.rights}</p>
@@ -1742,6 +1749,7 @@ function appPage(app, lang) {
           <h2 id="closing-h">${rich(p.closing[0])}</h2>
           <p class="lead">${esc(p.closing[1])}</p>
           ${offer}
+          ${p.instagram ? `<p class="insta">${esc(p.instagram[0])} <a class="inline-link" href="${INSTAGRAM}" rel="noopener">${esc(p.instagram[1])}</a></p>` : ''}
         </div>
       </section>
     </main>` +
