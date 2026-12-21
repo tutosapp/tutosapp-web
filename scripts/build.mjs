@@ -338,7 +338,6 @@ const apps = [
       notify: mailto('Resume Roast for iPhone', 'Hi, please let me know when Resume Roast is on the App Store.'),
       closing: ['Stop guessing *what your resume is missing*.', 'Get Resume Roast on Google Play and see your first verdict in seconds.'],
       share: 'Resume Roast gives your resume an honest score and tells you how to fix it.',
-      instagram: ['Tips to get called back, on Instagram:', '@paraquetellamen'],
       work: {
         shows: 'Document AI and scoring',
         claim: 'Gives your resume an honest score and tells you what to change for the job you want.',
@@ -484,7 +483,6 @@ const apps = [
       ],
       closing: ['Walk into your next interview *already practiced*.', 'Get it on the App Store for iPhone or on Google Play for Android.'],
       share: 'Roast Interview: practice job interviews with an AI that tells you the truth. Now on the App Store for iPhone and Google Play for Android.',
-      instagram: ['Interview tips, on Instagram:', '@paraquetellamen'],
       work: {
         shows: 'A voice AI interviewer',
         claim: 'Practice out loud a job interview built from your resume, before the real one.',
