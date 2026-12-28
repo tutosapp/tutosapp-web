@@ -328,7 +328,7 @@ const apps = [
         ['gauge', 'An honest score', 'A score out of 100 with a section-by-section breakdown, plus the red flags recruiters spot in seconds.'],
         ['target', 'Match it to a real job', 'Paste the job posting and see what already fits, what’s missing, and rewrite your resume around it. It never invents experience.'],
         ['file', 'A PDF that passes the filters', 'Export a selectable-text PDF that applicant tracking systems can read, in three modern templates.'],
-        ['coin', 'No subscription', 'For launch, the first 200 new users get 20 gift credits; everyone else starts with 3 free credits. One credit is one roast or one rewrite. Need more? Buy a pack once, no account needed.'],
+        ['coin', 'No subscription', 'For launch, the first 200 new users get 20 gift credits. One credit is one roast or one rewrite. Need more? Buy a pack once, no account needed.'],
       ],
       steps: [
         ['Paste or upload your resume', 'Text, PDF, Word or a photo. On Android, three guided steps: your resume, a role or job posting if you have one, and a review with the credit cost before you start.'],
@@ -336,7 +336,7 @@ const apps = [
         ['Fix it and export it', 'Rewrite your resume for that job, without inventing anything, and download a PDF that the filters can read.'],
       ],
       faq: [
-        ['How much does it cost?', 'For launch, the first 200 new users get 20 gift credits; everyone else starts with 3 free credits. One credit is one roast or one rewrite, and if the AI fails you get the credit back. Need more? Buy a pack once: no subscription, no ads and no account.', 'prices'],
+        ['How much does it cost?', 'For launch, the first 200 new users get 20 gift credits. One credit is one roast or one rewrite, and if the AI fails you get the credit back. Need more? Buy a pack once: no subscription, no ads and no account.', 'prices'],
         ['Does the AI invent experience?', 'No. The rewrite reorganizes and sharpens what you already have for the job, but it never invents jobs, titles or experience.'],
         ['What happens to my resume?', 'To analyze it, your resume text goes through our server and an AI provider, and the text itself isn’t stored. On Android, the finished result is kept on our server for 24 hours, tied to your device by a hashed identifier, so you can recover a roast you paid for if the app closes mid-analysis; then it is deleted. Your history, photo and PDFs stay on your phone. On Android, the app also keeps your last resume on your phone only, so you can reuse it, and you can delete it, along with the goal saved with it, from the app. Deleting is final: nothing from a deleted resume is sent again or shown later. The privacy policy has the details.'],
         ['Which languages does it support?', 'The app is in English and Spanish, and your resume can come out in English, Spanish, Portuguese, French, Italian or German.'],
@@ -386,7 +386,7 @@ const apps = [
         ['gauge', 'Un puntaje sin rodeos', 'Puntaje sobre 100 con detalle por sección, y lo que un reclutador nota en segundos y te deja fuera.'],
         ['target', 'Compárala con una vacante real', 'Pega la oferta y mira qué encaja y qué falta, y reescribe tu hoja de vida para esa vacante. Nunca inventa experiencia.'],
         ['file', 'Un PDF que pasa los filtros', 'Descarga un PDF con texto seleccionable que leen los sistemas de selección (ATS), con tres plantillas modernas.'],
-        ['coin', 'Sin suscripción', 'Por lanzamiento, los primeros 200 usuarios nuevos reciben 20 créditos de regalo; los demás empiezan con 3 créditos gratis. Un crédito es un análisis o una reescritura. ¿Necesitas más? Compras un paquete una vez, sin cuenta.'],
+        ['coin', 'Sin suscripción', 'Por lanzamiento, los primeros 200 usuarios nuevos reciben 20 créditos de regalo. Un crédito es un análisis o una reescritura. ¿Necesitas más? Compras un paquete una vez, sin cuenta.'],
       ],
       steps: [
         ['Pega o sube tu hoja de vida', 'Texto, PDF, Word o una foto. En Android son tres pasos guiados: tu hoja de vida, un puesto o una oferta si la tienes, y una revisión con el costo en créditos antes de empezar.'],
@@ -394,7 +394,7 @@ const apps = [
         ['Arréglala y descárgala', 'Reescribe tu hoja de vida para esa vacante, sin inventar nada, y descárgala en un PDF que leen los filtros.'],
       ],
       faq: [
-        ['¿Cuánto cuesta?', 'Por lanzamiento, los primeros 200 usuarios nuevos reciben 20 créditos de regalo; los demás empiezan con 3 créditos gratis. Un crédito es un análisis o una reescritura, y si la IA falla te lo devolvemos. ¿Necesitas más? Compras un paquete una sola vez: sin suscripción, sin anuncios y sin cuenta.', 'prices'],
+        ['¿Cuánto cuesta?', 'Por lanzamiento, los primeros 200 usuarios nuevos reciben 20 créditos de regalo. Un crédito es un análisis o una reescritura, y si la IA falla te lo devolvemos. ¿Necesitas más? Compras un paquete una sola vez: sin suscripción, sin anuncios y sin cuenta.', 'prices'],
         ['¿Me van a llamar si la arreglo?', 'Eso no lo puede prometer nadie. Lo que sí hace Resume Roast es decirte qué le sobra y qué le falta a tu hoja de vida para la vacante, para que la mandes mejor que antes.'],
         ['¿La IA inventa experiencia?', 'No. La reescritura ordena y mejora lo que ya tienes para esa vacante, pero nunca inventa trabajos, cargos ni experiencia.'],
         ['¿Qué pasa con mi hoja de vida?', 'Para analizarla, el texto de tu hoja de vida pasa por nuestro servidor y por un proveedor de inteligencia artificial, y el texto en sí no se guarda. En Android, el resultado terminado se guarda 24 horas en nuestro servidor, asociado a tu dispositivo mediante un hash del identificador, para que puedas recuperar un análisis que ya pagaste si la app se cierra a mitad del proceso; después se borra. Tu historial, tu foto y tus PDF se quedan en tu celular. En Android, la app también guarda tu última hoja de vida solo en tu celular, para que la puedas volver a usar, y la puedes borrar, junto con el objetivo guardado con ella, desde la app. Borrar es definitivo: nada de una hoja de vida borrada se vuelve a enviar ni a mostrar. Los detalles están en la política de privacidad.'],
