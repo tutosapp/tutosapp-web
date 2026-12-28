@@ -100,7 +100,7 @@ const LEGAL_SLUGS = {
 //   and before any price. Say only what the server gives today. pricesNote: [title, line], the heading and
 //   sentence of the section where the prices sit lower down (an app with prices needs it).
 // detectLang: true on an app whose main page is English (paths.en first): that page checks the browser's
-//   languages and sends anyone who is not English-first to the Spanish page (see langPicker), so its hreflang x-default,
+//   languages and sends to the Spanish page anyone whose first English-or-Spanish language is Spanish, or who has neither (see langPicker), so its hreflang x-default,
 //   in the page and in the sitemap, is the Spanish page.
 // prices: the launch prices, the same on Google Play and the App Store, in US dollars, shown on the
 // app page, its FAQ and its structured data, labeled as launch prices until LAUNCH_PRICE_UNTIL.
