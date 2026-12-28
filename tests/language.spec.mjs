@@ -68,6 +68,26 @@ for (const app of detecting) {
     await expect(page).toHaveURL('about:blank');
   });
 
+  test(`${en} declares as x-default the page a visitor in neither language ends up on`, async ({ page }) => {
+    await speaking(page, ['fr-FR']);
+    await page.goto(en, { referer: FROM_INSTAGRAM });
+    const landed = page.url();
+    for (const path of [en, es]) {
+      await page.goto(path, { referer: 'http://127.0.0.1:4173/' });
+      const declared = await page.locator('link[rel=alternate][hreflang=x-default]').getAttribute('href');
+      expect(new URL(declared).pathname, `${path}: x-default in the page`).toBe(new URL(landed).pathname);
+      await expect(page.locator('link[rel=alternate][hreflang=en]')).toHaveAttribute('href', new RegExp(`${en}$`));
+      await expect(page.locator('link[rel=alternate][hreflang=es]')).toHaveAttribute('href', new RegExp(`${es}$`));
+    }
+    const inSitemap = await page.evaluate(async (paths) => {
+      const xml = new DOMParser().parseFromString(await (await fetch('/sitemap.xml')).text(), 'application/xml');
+      return [...xml.querySelectorAll('url')]
+        .filter((u) => paths.includes(new URL(u.querySelector('loc').textContent).pathname))
+        .map((u) => new URL([...u.children].find((c) => c.getAttribute('hreflang') === 'x-default').getAttribute('href')).pathname);
+    }, [en, es]);
+    expect(inSitemap, 'x-default in the sitemap').toEqual([new URL(landed).pathname, new URL(landed).pathname]);
+  });
+
   test(`${es} is never redirected, so a direct Spanish link stays Spanish even in an English browser`, async ({ page }) => {
     await speaking(page, ['en-US']);
     await page.goto(es, { referer: FROM_INSTAGRAM });
