@@ -96,6 +96,11 @@ const LEGAL_SLUGS = {
 //   its screens), feature (the screen next to its first benefit; the last screen otherwise), floats
 //   (labels around the phone), ticker, prices, version and os. And, in a language, instagram ([line,
 //   handle]): a link to the INSTAGRAM account under the closing and in the footer of its pages.
+// launch (in a language): [tag, line], the "free for launch" message that opens the page, above the app's name
+//   and before any price. Say only what the server gives today. pricesNote: [title, line], the heading and
+//   sentence of the section where the prices sit lower down (an app with prices needs it).
+// detectLang: true on an app whose main page is English (paths.en first): that page checks the browser's
+//   languages and sends anyone who is not English-first to the Spanish page (see langPicker).
 // prices: the launch prices, the same on Google Play and the App Store, in US dollars, shown on the
 // app page, its FAQ and its structured data, labeled as launch prices until LAUNCH_PRICE_UNTIL.
 // A build after that date drops the label and priceValidUntil; --check fails until it is extended or removed.
@@ -273,6 +278,7 @@ const apps = [
     fonts: ['anton-latin'],
     icon: 'assets/img/resume-roast/icon.png',
     paths: { en: 'resume-roast/', es: 'resume-roast/es/' },
+    detectLang: true,
     status: 'live',
     destacada: true,
     // Only the Android app is public, so the structured data names Android and its version.
@@ -295,6 +301,8 @@ const apps = [
     feature: (lang) => `assets/img/resume-roast/screens/${lang}-flags.webp`,
     en: {
       category: 'AI resume review',
+      launch: ['Free for launch', 'You start free, and the first users get gift credits to review their resume.'],
+      pricesNote: ['If you need more later', 'Credits come in a pack you buy once, with no subscription and no account.'],
       for: 'For job seekers who want the truth about their resume',
       title: 'Resume Roast: AI resume review',
       description:
@@ -351,6 +359,8 @@ const apps = [
     },
     es: {
       category: 'Revisión de hoja de vida con IA',
+      launch: ['Gratis por lanzamiento', 'Empiezas gratis, y los primeros usuarios reciben créditos de regalo para revisar su hoja de vida (CV).'],
+      pricesNote: ['Si necesitas más después', 'Los créditos van en un paquete que compras una sola vez, sin suscripción y sin cuenta.'],
       for: 'Para quienes mandan hojas de vida y no los llaman',
       title: 'Resume Roast: por qué no te llaman, revisa tu hoja de vida con IA',
       description:
@@ -418,6 +428,7 @@ const apps = [
     fonts: [],
     icon: 'assets/img/roast-interview/icon.png',
     paths: { en: 'roast-interview/', es: 'roast-interview/es/' },
+    detectLang: true,
     status: 'live',
     destacada: true,
     // iPhone: live on the App Store since 2026-11-17. Android: live on Google Play (version 1.0.4).
@@ -445,6 +456,8 @@ const apps = [
     feature: (lang) => `assets/img/roast-interview/screens/${lang === 'en' ? 'en-09-room-question' : 'es-dark-16-room-last-question'}.webp`,
     en: {
       category: 'AI interview practice',
+      launch: ['Free for launch', 'The first 100 new users get 5 full interviews as a gift. Limited spots.'],
+      pricesNote: ['If you want more later', 'Full interviews are bought once, with no subscription.'],
       for: 'For candidates getting ready for a job interview',
       title: 'Roast Interview: AI interview practice',
       description:
@@ -496,6 +509,8 @@ const apps = [
     },
     es: {
       category: 'Entrevistas de práctica con IA',
+      launch: ['Gratis por lanzamiento', 'Los primeros 100 usuarios nuevos reciben 5 entrevistas completas de regalo. Cupos limitados.'],
+      pricesNote: ['Si quieres más después', 'Las entrevistas completas se compran una sola vez, sin suscripción.'],
       for: 'Para quienes los llaman a entrevista y quieren llegar listos',
       title: 'Roast Interview: practica tu entrevista de trabajo con IA',
       description:
@@ -1323,7 +1338,19 @@ const organization = {
   address: { '@type': 'PostalAddress', addressLocality: 'Medellín', addressRegion: 'Antioquia', addressCountry: 'CO' },
 };
 
-function head({ lang, title, description, path, alternates, og, bg, ld, fonts = [] }) {
+// The page that opens in English by default (the address the Instagram profile links to) picks the
+// visitor's language before anything is drawn. It reads the browser's languages in order (the Instagram
+// browser and the other in-app browsers pass the phone's languages on), takes the first one that is
+// English or Spanish, and sends everyone else, or anyone whose languages cannot be read, to the Spanish
+// page. It keeps the query string and the #anchor. It does nothing when the visitor arrives from
+// another page of this site (a tap on the language switch, or a link inside the site), so the manual
+// switch always wins, and it never touches the Spanish page, so a direct /es/ link stays Spanish.
+// It runs before the stylesheet loads, so there is no flash of the wrong language, and the page works
+// the same, in English, without JavaScript.
+const langPicker = (spanishUrl) =>
+  `<script>(function(){var l=[],w='es',i,c;try{l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language]}catch(e){}for(i=0;i<l.length;i++){c=String(l[i]).slice(0,2).toLowerCase();if(c==='en'||c==='es'){w=c;break}}try{if(w==='es'&&!(document.referrer&&new URL(document.referrer).origin===location.origin)){location.replace(${JSON.stringify(spanishUrl)}+location.search+location.hash)}}catch(e){}})()</script>`;
+
+function head({ lang, title, description, path, alternates, og, bg, ld, fonts = [], pick }) {
   const url = SITE_URL + path;
   const alt = Object.entries(alternates)
     .map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL + p}">`)
@@ -1356,7 +1383,8 @@ function head({ lang, title, description, path, alternates, og, bg, ld, fonts = 
     <link rel="icon" href="${rel(path, 'favicon.svg')}" type="image/svg+xml">
     <link rel="icon" href="${rel(path, 'favicon.png')}" type="image/png" sizes="64x64">
     <link rel="apple-touch-icon" href="${rel(path, 'apple-touch-icon.png')}">
-    ${preload}
+    ${pick ? `${langPicker(pick)}
+    ` : ''}${preload}
     <link rel="stylesheet" href="${stylesheet(path)}">
     ${jsonLd({ '@context': 'https://schema.org', ...ld })}
   </head>`;
@@ -1603,10 +1631,26 @@ function appPage(app, lang) {
   const fine = [p.cta?.note, p.disclaimer].filter(Boolean).map((n) => `<p>${esc(n)}</p>`);
   if (primary) fine.push(`<p>${t.mailFallback} <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`);
   const priceList = (app.prices || []).map((x) => `${x[lang]}: ${usd(x.usd)}`);
+  // "Free for launch" is the first thing on the page, above the app's name and before any price. The
+  // prices are real and stay, but lower down (pricesSection), after what the app does.
+  const launch = p.launch
+    ? `<div class="launch" role="note"><p class="launch-tag">${esc(p.launch[0])}</p><p class="launch-text">${esc(p.launch[1])}</p></div>`
+    : '';
   const prices = app.prices
     ? `<div class="prices">${launchPriceActive ? `<p class="price-label">${esc(launchPriceLabel(lang))}</p>` : ''}<ul>${app.prices
         .map((x) => `<li><span>${esc(x[lang])}</span><b>${usd(x.usd)}</b></li>`)
         .join('')}</ul></div>`
+    : '';
+  const pricesSection = app.prices
+    ? `
+      <section class="section wrap prices-section" aria-labelledby="prices-h">
+        <div class="prices-head reveal">
+          <h2 id="prices-h">${esc(p.pricesNote[0])}</h2>
+          <p>${esc(p.pricesNote[1])}</p>
+        </div>
+        ${prices}
+      </section>
+`
     : '';
   const faqAnswer = (a, extra) => (extra === 'prices' && app.prices ? `${a} ${launchPriceActive ? `${launchPriceLabel(lang)}: ` : ''}${priceList.join(', ')}.` : a);
   const share = `<a class="share-link" href="${whatsapp(`${p.share} ${url}`)}">${icons.whatsapp}${t.share}</a>`;
@@ -1623,6 +1667,7 @@ function appPage(app, lang) {
       description: p.description,
       path,
       alternates: app.paths,
+      pick: app.detectLang && lang === 'en' ? rel(path, app.paths.es) : undefined,
       og: `${app.id}-${lang}`,
       bg: app.bg,
       fonts: app.fonts,
@@ -1665,13 +1710,13 @@ function appPage(app, lang) {
       <section class="app-hero">
         <div class="hero-bg" aria-hidden="true"></div>
         <div class="wrap hero-grid">
-          <div class="hero-copy">
+          <div class="hero-copy${launch ? ' has-launch' : ''}">
+            ${launch}
             <p class="app-mark"><img class="app-icon" src="${rel(path, app.icon)}" alt="" width="56" height="56"><span>${esc(app.name)}</span>${statusChip(app, lang)}</p>
             <p class="for-line">${esc(p.for)}</p>
             <h1>${rich(p.headline)}</h1>
             <p class="lead">${esc(p.lead)}</p>
             ${offer}
-            ${prices}
             <div class="fine">${fine.join('')}</div>
             ${share}
           </div>
@@ -1727,6 +1772,7 @@ function appPage(app, lang) {
         </ul>
       </section>
 
+      ${pricesSection}
       <section class="section wrap faq-section" id="${sec.faq[0]}" aria-labelledby="faq-h">
         <div class="faq-head reveal">
           ${kicker(4, t.faqKicker)}
@@ -2668,6 +2714,7 @@ function run() {
     }
     for (const k of ['name', 'color', 'icon', 'category']) if (!app[k]) problems.push(`${app.id}: missing ${k}`);
     for (const lang of langs) if (!app.paths?.[lang]) problems.push(`${app.id}: missing paths.${lang}`);
+    if (app.detectLang && Object.keys(app.paths)[0] !== 'en') problems.push(`${app.id}: detectLang is for an app whose main page is English (paths.en first)`);
     if (!['live', 'test', 'soon'].includes(app.status)) problems.push(`${app.id}: status must be 'live', 'test' or 'soon'`);
     if (!['phone', 'browser'].includes(app.device)) problems.push(`${app.id}: device must be 'phone' or 'browser'`);
     const stores = Object.entries(app.stores || {});
@@ -2692,6 +2739,8 @@ function run() {
       for (const k of ['benefits', 'steps', 'faq']) if (!app[lang]?.[k]?.length) problems.push(`${app.id}: missing ${lang} ${k}`);
       if (app[lang]?.benefits?.length !== 4) problems.push(`${app.id}: ${lang} needs 4 benefits (the first one shows a screen)`);
       if (app[lang]?.closing?.length !== 2) problems.push(`${app.id}: ${lang} closing must be [title, line]`);
+      if (app[lang]?.launch && app[lang].launch.length !== 2) problems.push(`${app.id}: ${lang} launch must be [tag, line]`);
+      if (app.prices && app[lang]?.pricesNote?.length !== 2) problems.push(`${app.id}: has prices, so ${lang} needs pricesNote: [title, line] (the prices sit below the page's launch message)`);
       if (app.ownFeature && !app[lang]?.featureAlt) problems.push(`${app.id}: missing ${lang} featureAlt`);
       if (app.ownShots && app[lang]?.shotAlt?.length !== app.shots(lang).length) problems.push(`${app.id}: ${lang} shotAlt must describe every screenshot`);
       if (app[lang]?.tabs?.length !== app.screens(lang).length) problems.push(`${app.id}: ${lang} tabs must describe every hero screen`);

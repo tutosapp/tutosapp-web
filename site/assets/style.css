@@ -1793,6 +1793,92 @@ h2 em {
   color: var(--muted);
 }
 
+/* "Free for launch": the first thing in an app's hero, above its name and before any price. */
+.launch {
+  display: grid;
+  gap: 8px;
+  max-width: 34em;
+  padding: 14px 16px 16px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border: 1.5px solid var(--accent);
+  border-radius: 18px;
+}
+
+.launch-tag {
+  justify-self: start;
+  margin: 0;
+  padding: 5px 12px;
+  font-size: clamp(0.9rem, 0.8rem + 0.4vw, 1.05rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--on-accent);
+  text-transform: uppercase;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.launch-text {
+  margin: 0;
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.app-hero .launch + .app-mark {
+  margin-top: 22px;
+}
+
+/* On a phone the banner takes room above the fold, so the app's name, its title and the download
+   buttons come first and the longer words (who it is for, the intro) go under the buttons. */
+@media (max-width: 619px) {
+  .hero-copy.has-launch {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-copy.has-launch > :is(.launch, .lead, .fine) {
+    align-self: stretch;
+  }
+
+  .hero-copy.has-launch > :is(.for-line, .lead) {
+    order: 5;
+  }
+
+  .hero-copy.has-launch > .fine {
+    order: 6;
+  }
+
+  .hero-copy.has-launch > .share-link {
+    order: 7;
+  }
+}
+
+/* The prices come after what the app does, as a quiet reference. */
+.prices-section {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.prices-head h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+  line-height: 1.15;
+}
+
+.prices-head p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.prices-section .prices {
+  width: 100%;
+  margin-top: 0;
+}
+
 .prices {
   max-width: 24em;
   margin-top: 22px;
