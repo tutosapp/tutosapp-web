@@ -107,7 +107,7 @@ const LEGAL_SLUGS = {
 // A build after that date drops the label and priceValidUntil; --check fails until it is extended or removed.
 //
 // To extend the launch price, change only this date.
-const LAUNCH_PRICE_UNTIL = '2026-12-31';
+const LAUNCH_PRICE_UNTIL = '2027-01-31';
 const launchPriceActive = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date()) <= LAUNCH_PRICE_UNTIL;
 const launchPriceLabel = (lang) => {
   const day = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${LAUNCH_PRICE_UNTIL}T00:00:00Z`));
