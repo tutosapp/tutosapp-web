@@ -1051,6 +1051,25 @@ const guidePath = (g) => `${guides.paths.es}${g.slug}/`;
 const guideApp = (g) => apps.find((a) => a.id === g.app);
 // The guides an app's Spanish page links to: the ones that lead to it.
 const guidesOf = (app) => guides.list.filter((g) => g.app === app.id);
+// Only a guide with a topic, an app with its Spanish copy and related guides that exist becomes a
+// page; run() reports what the others lack.
+const guideProblems = [];
+guides.list = guides.list.filter((g) => {
+  const name = `guide ${g.slug}`;
+  const found = [];
+  if (!guides.es.topics[g.topic]) found.push(`${name}: topic must be one of ${Object.keys(guides.es.topics).join(', ')}`);
+  const app = guideApp(g);
+  if (!app) found.push(`${name}: unknown app ${g.app}`);
+  else {
+    if (app.es?.launch?.length !== 2) found.push(`${name}: ${app.id} needs its es launch message for the block at the end`);
+    if (app.es?.guides?.length !== 2) found.push(`${name}: ${app.id} needs es guides: [title, line] for the section that links to its guides`);
+    if (app.es?.guideCta?.length !== 2) found.push(`${name}: ${app.id} needs es guideCta: [title, line] for the block at the end`);
+  }
+  if (!g.related?.length) found.push(`${name}: needs related guides`);
+  for (const r of g.related || []) if (r === g.slug || !guides.list.some((x) => x.slug === r)) found.push(`${name}: related guide ${r} does not exist`);
+  guideProblems.push(...found);
+  return !found.length;
+});
 
 // Projects built for clients, shown with our own apps under "Our work" on the services page.
 // Empty for now: add one entry per published project, with the client's permission. Each entry has
@@ -3144,6 +3163,7 @@ function run() {
   // The guides: each has its text, a topic, an app with a Spanish launch message and its guide copy,
   // related guides that exist, a title and a description that fit, the length of a real answer and no emoji.
   const slugs = new Set();
+  problems.push(...guideProblems);
   if (guides.es.title.length > 70) problems.push(`guides index: title over 70 characters`);
   if (!existsSync(join(ROOT, 'assets/img/og/guides-es.jpg'))) problems.push('guides: missing image site/assets/img/og/guides-es.jpg (npm run og)');
   for (const g of guides.list) {
@@ -3151,20 +3171,10 @@ function run() {
     if (!/^[a-z0-9-]+$/.test(g.slug)) problems.push(`${name}: slug must be lowercase letters, digits and dashes`);
     if (slugs.has(g.slug)) problems.push(`${name}: slug is used twice`);
     slugs.add(g.slug);
-    if (!guides.es.topics[g.topic]) problems.push(`${name}: topic must be one of ${Object.keys(guides.es.topics).join(', ')}`);
     for (const k of ['title', 'description', 'card', 'published']) if (!g[k]) problems.push(`${name}: missing ${k}`);
     for (const k of ['published', 'updated']) if (g[k] && !/^\d{4}-\d{2}-\d{2}$/.test(g[k])) problems.push(`${name}: ${k} must be a YYYY-MM-DD date`);
     if (g.title?.length > 70) problems.push(`${name}: title is ${g.title.length} characters, over 70`);
     if (g.description?.length < 50 || g.description?.length > 160) problems.push(`${name}: description is ${g.description?.length} characters, not 50 to 160`);
-    const app = guideApp(g);
-    if (!app) problems.push(`${name}: unknown app ${g.app}`);
-    else {
-      if (app.es?.launch?.length !== 2) problems.push(`${name}: ${app.id} needs its es launch message for the block at the end`);
-      if (app.es?.guides?.length !== 2) problems.push(`${name}: ${app.id} needs es guides: [title, line] for the section that links to its guides`);
-      if (app.es?.guideCta?.length !== 2) problems.push(`${name}: ${app.id} needs es guideCta: [title, line] for the block at the end`);
-    }
-    if (!g.related?.length) problems.push(`${name}: needs related guides`);
-    for (const r of g.related || []) if (r === g.slug || !guides.list.some((x) => x.slug === r)) problems.push(`${name}: related guide ${r} does not exist`);
     const words = guideWords(g);
     if (words < GUIDE_WORDS[0] || words > GUIDE_WORDS[1]) problems.push(`${name}: ${words} words, not ${GUIDE_WORDS[0]} to ${GUIDE_WORDS[1]}`);
     const { title, answer, body } = guideSource(g);
