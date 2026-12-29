@@ -1,4 +1,5 @@
-// Generates every page of the site, plus sitemap.xml, robots.txt and CNAME, in site/ from the data below.
+// Generates every page of the site, plus sitemap.xml, robots.txt and CNAME, in site/ from the data below
+// and the texts in legal/ and guides/.
 // The output is committed, so GitHub Pages publishes site/ as is.
 //   node scripts/build.mjs          write the files
 //   node scripts/build.mjs --check  fail if a committed file differs from what this script writes,
@@ -408,6 +409,9 @@ const apps = [
       closing: ['Antes de mandarla otra vez, *revísala*.', 'Descarga Resume Roast en Google Play y mira en segundos qué le falta a tu hoja de vida.'],
       share: 'Resume Roast te dice por qué no te llaman: le pone puntaje a tu hoja de vida y te cuenta cómo mejorarla.',
       instagram: ['Tips para que te llamen, en Instagram:', '@paraquetellamen'],
+      // Its section that links to its guides, and the quiet block at the end of each of them.
+      guides: ['Guías para tu hoja de vida', 'Gratis, con ejemplos para copiar y adaptar, sin descargar nada.'],
+      guideCta: ['¿Quieres una segunda revisión antes de mandarla?', 'Resume Roast le pone un puntaje a tu hoja de vida, te dice qué le sobra y qué le falta para la vacante, y te ayuda a reescribirla sin inventar nada.'],
       work: {
         shows: 'IA de documentos y puntaje',
         claim: 'Le pone puntaje a tu hoja de vida, te dice por qué no te llaman y qué cambiarle para la vacante que quieres.',
@@ -552,6 +556,8 @@ const apps = [
       closing: ['Llega a tu próxima entrevista *con práctica*.', 'Descárgala en App Store para iPhone o en Google Play para Android.'],
       share: 'Roast Interview: ensaya tu entrevista de trabajo con una IA que te dice la verdad, antes de que te tumbe la de verdad. Ya en App Store para iPhone y Google Play para Android.',
       instagram: ['Tips para entrevistas, en Instagram:', '@paraquetellamen'],
+      guides: ['Guías para tu entrevista', 'Gratis, con ejemplos para copiar y adaptar, sin descargar nada.'],
+      guideCta: ['¿Quieres ensayarla en voz alta?', 'Roast Interview te hace las preguntas que salen de tu hoja de vida; respondes por escrito o en voz alta, y al final recibes un puntaje y un veredicto para ese cargo.'],
       work: {
         shows: 'Una entrevistadora de voz con IA',
         claim: 'Ensayas en voz alta una entrevista hecha a partir de tu hoja de vida, antes de la de verdad.',
@@ -922,6 +928,129 @@ const catalog = {
     listLabel: 'All our apps',
   },
 };
+
+// Guides in Spanish for people looking for a job: plain answers, with examples to copy, to what
+// they type into a search engine about their hoja de vida (CV) and their job interview. Each guide
+// answers its question in its first paragraph and ends with a quiet block that leads to the app it
+// belongs with (app: the id of an app with a Spanish launch message), with that app's store
+// buttons and its launch message as its page says it. The text of each lives in
+// guides/<slug>.html: it starts with its <h1>, then the answer paragraph, then the rest (h2
+// sections, lists, .compare blocks with a .before and an .after, and .example blocks, each with a
+// .tag). Links to another guide are written guide:<slug> and become relative links here. A guide
+// that ends with <h2 id="preguntas-frecuentes"> and <h3> question / <p> answer pairs also carries
+// them as FAQPage data, so the structured data only says what the page shows. --check fails if a
+// guide is missing its file, its app or a related guide, has a title over 70 characters, a
+// description outside 50 to 160, or fewer than 600 or more than 1,000 words.
+// Rules for the copy (they hold for everything published about these apps): plain and concrete,
+// no emojis or filler, helpful and never scolding; "hoja de vida" first and "CV" second; for anyone
+// who speaks Spanish, not one country; no figure without a source; no invented testimonial or
+// person presented as real (examples say they are examples); never promise a job; the app comes in
+// only at the end.
+const GUIDES_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'guides');
+const GUIDE_WORDS = [600, 1000];
+const guides = {
+  paths: { es: 'guias/' },
+  bg: '#f7f7f9',
+  es: {
+    title: 'Guías de hoja de vida (CV) y entrevista de trabajo · Tutos App',
+    description:
+      'Guías gratis para hacer tu hoja de vida o CV y preparar tu entrevista de trabajo: sin experiencia, perfil profesional, qué quitar, cómo adaptarla y qué responder.',
+    navLabel: 'Guías',
+    footLabel: 'Guías de hoja de vida y entrevista',
+    eyebrow: 'Guías',
+    headline: 'Guías para tu hoja de vida y tu entrevista de trabajo',
+    lead: 'Respuestas claras, con ejemplos para copiar y adaptar, desde cómo empezar una hoja de vida (o currículum) sin experiencia hasta qué preguntar al final de una entrevista. Sin registro y sin costo.',
+    // The topics, in the order the index shows them: [id, heading, line].
+    topics: {
+      cv: ['hoja-de-vida', 'Hoja de vida (CV)', 'Qué poner, qué quitar y cómo ajustarla a cada oferta.'],
+      interview: ['entrevista', 'Entrevista de trabajo', 'Qué decir al comenzar y qué preguntar al final.'],
+    },
+    navCta: 'Todas las guías',
+    indexCta: 'Ver las guías',
+    crumbs: 'Ruta de navegación',
+    toc: 'En esta guía',
+    updated: 'Actualizada',
+    related: 'Guías relacionadas',
+    read: 'Leer la guía',
+    all: 'Todas las guías',
+    appMore: (name) => `Conoce ${name}`,
+    appsLine: (apps) => `Estas guías las escribe Tutos App, el estudio que también hace ${apps}.`,
+  },
+  // published: the day it went up (YYYY-MM-DD); updated: the day it last changed, if it has since.
+  // related: the guides it points to at its end.
+  list: [
+    {
+      slug: 'hoja-de-vida-sin-experiencia',
+      topic: 'cv',
+      app: 'resume-roast',
+      published: '2026-12-28',
+      title: 'Cómo hacer una hoja de vida sin experiencia (CV con ejemplos)',
+      description:
+        'Cómo hacer tu hoja de vida, CV o currículum sin experiencia laboral: qué cuenta como experiencia, qué poner en cada sección y ejemplos para copiar.',
+      card: 'Qué cuenta como experiencia aunque no hayas tenido un empleo, y cómo escribirlo.',
+      related: ['perfil-profesional-hoja-de-vida', 'que-quitar-de-la-hoja-de-vida', 'hablame-de-ti-entrevista'],
+    },
+    {
+      slug: 'que-quitar-de-la-hoja-de-vida',
+      topic: 'cv',
+      app: 'resume-roast',
+      published: '2026-12-28',
+      title: 'Qué quitar de tu hoja de vida (y qué poner en su lugar)',
+      description:
+        'Lo que sobra en una hoja de vida o CV: datos personales, frases de relleno, tareas sin resultado y más. Qué quitar y qué poner en su lugar, con ejemplos.',
+      card: 'Lo que sobra en una hoja de vida y qué poner en su lugar, con ejemplos.',
+      related: ['adaptar-hoja-de-vida-a-la-oferta', 'perfil-profesional-hoja-de-vida', 'hoja-de-vida-sin-experiencia'],
+    },
+    {
+      slug: 'perfil-profesional-hoja-de-vida',
+      topic: 'cv',
+      app: 'resume-roast',
+      published: '2026-12-28',
+      title: 'Perfil profesional para hoja de vida: 4 pasos y ejemplos',
+      description:
+        'Cómo escribir el perfil profesional de tu hoja de vida o CV en 4 pasos, con una plantilla y ejemplos por oficio: ventas, cocina, salud, soporte y más.',
+      card: 'El párrafo de arriba de tu hoja de vida en 4 pasos, con ejemplos por oficio.',
+      related: ['adaptar-hoja-de-vida-a-la-oferta', 'hablame-de-ti-entrevista', 'hoja-de-vida-sin-experiencia'],
+    },
+    {
+      slug: 'adaptar-hoja-de-vida-a-la-oferta',
+      topic: 'cv',
+      app: 'resume-roast',
+      published: '2026-12-28',
+      title: 'Cómo adaptar tu hoja de vida a cada oferta en 5 minutos',
+      description:
+        'Cómo adaptar tu hoja de vida o CV a una oferta de trabajo en 5 minutos: qué cambiar en el perfil, qué palabras usar y qué subir, con un ejemplo antes y después.',
+      card: 'Qué cambiar en el perfil, el orden y las palabras para cada oferta, sin inventar nada.',
+      related: ['perfil-profesional-hoja-de-vida', 'que-quitar-de-la-hoja-de-vida', 'hablame-de-ti-entrevista'],
+    },
+    {
+      slug: 'hablame-de-ti-entrevista',
+      topic: 'interview',
+      app: 'roast-interview',
+      published: '2026-12-28',
+      title: 'Cómo responder “háblame de ti” en una entrevista de trabajo',
+      description:
+        'Cómo responder “háblame de ti” en una entrevista de trabajo: la fórmula hoy, antes y lo que sigue, dos ejemplos completos y los errores que conviene evitar.',
+      card: 'La fórmula hoy, antes y lo que sigue, con dos ejemplos completos.',
+      related: ['preguntas-al-final-de-la-entrevista', 'perfil-profesional-hoja-de-vida', 'adaptar-hoja-de-vida-a-la-oferta'],
+    },
+    {
+      slug: 'preguntas-al-final-de-la-entrevista',
+      topic: 'interview',
+      app: 'roast-interview',
+      published: '2026-12-28',
+      title: 'Qué preguntar al final de una entrevista de trabajo',
+      description:
+        'Cuando te dicen “¿tienes alguna pregunta?”, di que sí. Preguntas concretas para el final de una entrevista de trabajo, por qué sirven y qué dejar para después.',
+      card: 'Preguntas concretas sobre el cargo, el equipo y el proceso, y por qué sirven.',
+      related: ['hablame-de-ti-entrevista', 'adaptar-hoja-de-vida-a-la-oferta', 'perfil-profesional-hoja-de-vida'],
+    },
+  ],
+};
+const guidePath = (g) => `${guides.paths.es}${g.slug}/`;
+const guideApp = (g) => apps.find((a) => a.id === g.app);
+// The guides an app's Spanish page links to: the ones that lead to it.
+const guidesOf = (app) => guides.list.filter((g) => g.app === app.id);
 
 // Projects built for clients, shown with our own apps under "Our work" on the services page.
 // Empty for now: add one entry per published project, with the client's permission. Each entry has
@@ -1419,6 +1548,7 @@ function switcher(lang, path, app, current = 'page', onHome = !app) {
 // Tutos App home are one tap away in the switcher, behind the small Tutos App logo.
 // current: 'page' on the app's own page; 'true' on its legal pages, which belong to the app.
 // onHome: false on pages of the studio that are not the home (the services page).
+// other: the same page in the other language; null on a page that exists in one language only (the guides).
 function nav({ lang, path, theme, items, other, cta, app, current = 'page', onHome = true }) {
   const t = ui[lang];
   const brand = app
@@ -1437,7 +1567,7 @@ function nav({ lang, path, theme, items, other, cta, app, current = 'page', onHo
             .map(([href, label, current]) => `<li><a href="${href}"${current ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`)
             .join('')}</ul>
         </nav>
-        <a class="lang" href="${rel(path, other.path)}" hreflang="${other.lang}" lang="${other.lang}"><span class="lang-long">${t.switchTo}</span><span class="lang-short" aria-hidden="true">${t.switchShort}</span></a>
+        ${other ? `<a class="lang" href="${rel(path, other.path)}" hreflang="${other.lang}" lang="${other.lang}"><span class="lang-long">${t.switchTo}</span><span class="lang-short" aria-hidden="true">${t.switchShort}</span></a>` : ''}
         <a class="nav-cta" href="${cta.href}">${esc(cta.label)}</a>
       </div>
     </header>`;
@@ -1478,10 +1608,10 @@ function chatLauncher(lang, to, chat, early = false) {
 function footer({ lang, path, only, chat = 'sheet', early = false }) {
   const t = ui[lang];
   const h = home[lang];
-  // The home footer lists every app; an app page's footer is about that app alone.
+  // The home footer lists every app (and, in Spanish, the guides); an app page's footer is about that app alone.
   const appLinks = only
     ? ''
-    : `<nav aria-label="${t.allApps}"><h2>${t.ourApps}</h2><ul>${apps.map((a) => `<li><a href="${rel(path, a.paths[lang])}">${esc(a.name)}</a></li>`).join('')}<li><a href="${rel(path, catalog.paths[lang])}"${path === catalog.paths[lang] ? ' aria-current="page"' : ''}>${esc(catalog[lang].listLabel)}</a></li></ul></nav>`;
+    : `<nav aria-label="${t.allApps}"><h2>${t.ourApps}</h2><ul>${apps.map((a) => `<li><a href="${rel(path, a.paths[lang])}">${esc(a.name)}</a></li>`).join('')}<li><a href="${rel(path, catalog.paths[lang])}"${path === catalog.paths[lang] ? ' aria-current="page"' : ''}>${esc(catalog[lang].listLabel)}</a></li>${guides[lang] ? `<li><a href="${rel(path, guides.paths[lang])}"${path === guides.paths[lang] ? ' aria-current="page"' : ''}>${esc(guides[lang].footLabel)}</a></li>` : ''}</ul></nav>`;
   const legal = only
     ? `<ul>${legalLinks(only, lang, path)}</ul>`
     : `<div class="legal-group"><b>Tutos App</b><ul><li><a href="${rel(path, companyPrivacy.paths[lang])}"${path === companyPrivacy.paths[lang] ? ' aria-current="page"' : ''}>${t.privacy}</a></li></ul></div>` +
@@ -1659,6 +1789,21 @@ function appPage(app, lang) {
     : '';
   const faqAnswer = (a, extra) => (extra === 'prices' && app.prices ? `${a} ${launchPriceActive ? `${launchPriceLabel(lang)}: ` : ''}${priceList.join(', ')}.` : a);
   const share = `<a class="share-link" href="${whatsapp(`${p.share} ${url}`)}">${icons.whatsapp}${t.share}</a>`;
+  // In the language of the guides, the guides that lead to this app, after its questions and before its closing.
+  const ownGuides = guides[lang] && p.guides ? guidesOf(app) : [];
+  const guidesSection = ownGuides.length
+    ? `
+      <section class="section wrap guides-section" id="${GUIDES_ID}" aria-labelledby="guides-h">
+        <div class="section-head reveal">
+          ${kicker(5, guides[lang].navLabel)}
+          <h2 id="guides-h">${esc(p.guides[0])}</h2>
+          <p class="lead">${esc(p.guides[1])}</p>
+        </div>
+        ${guideCards(ownGuides, path, false)}
+        <p class="all-guides reveal"><a class="text-link" href="${rel(path, guides.paths[lang])}">${esc(guides[lang].all)} ${icons.arrow}</a></p>
+      </section>
+`
+    : '';
 
   const sec = t.sections;
   const items = [sec.benefits, sec.how, sec.shots, sec.faq].map(([id, label]) => [`#${id}`, label]);
@@ -1792,7 +1937,7 @@ function appPage(app, lang) {
           .join('')}
         </div>
       </section>
-
+      ${guidesSection}
       <section class="section wrap closing" aria-labelledby="closing-h">
         <div class="cta-band reveal">
           <img class="app-icon" src="${rel(path, app.icon)}" alt="" width="84" height="84" loading="lazy">
@@ -2641,6 +2786,215 @@ function catalogPage(lang) {
   );
 }
 
+// ---------- Guides ----------
+
+// The id of the section on an app's page that links to its guides.
+const GUIDES_ID = 'guias';
+
+// The text of a guide, read once: its <h1> title, its answer paragraph and the rest, as written in
+// guides/<slug>.html.
+const guideSources = new Map();
+function guideSource(g) {
+  if (!guideSources.has(g.slug)) {
+    const file = join(GUIDES_DIR, `${g.slug}.html`);
+    if (!existsSync(file)) throw new Error(`guide ${g.slug}: missing guides/${g.slug}.html`);
+    const raw = readFileSync(file, 'utf8');
+    const m = raw.match(/^<h1>([\s\S]*?)<\/h1>\n<p>([\s\S]*?)<\/p>\n/);
+    if (!m) throw new Error(`guides/${g.slug}.html must start with its <h1> title and then its answer paragraph`);
+    guideSources.set(g.slug, { title: m[1], answer: m[2], body: raw.slice(m[0].length) });
+  }
+  return guideSources.get(g.slug);
+}
+
+// guide:<slug> links become relative links. An unknown slug stays as written, and the link check in run() reports it.
+const guideLinks = (html, path) =>
+  html.replace(/href="guide:([a-z0-9-]+)(#[^"]*)?"/g, (all, slug, frag = '') => {
+    const target = guides.list.find((g) => g.slug === slug);
+    return target ? `href="${rel(path, guidePath(target))}${frag}"` : all;
+  });
+
+// The questions a guide shows under its "Preguntas frecuentes" heading, as plain text, for its FAQPage data.
+function guideFaq(body) {
+  const at = body.indexOf('<h2 id="preguntas-frecuentes">');
+  if (at < 0) return [];
+  return [...body.slice(at).matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map(([, q, a]) => [plain(q), plain(a)]);
+}
+
+// The words a reader gets: the answer and the rest of the text, without the title.
+const guideWords = (g) => {
+  const { answer, body } = guideSource(g);
+  return plain(`${answer} ${body}`.replace(/<[^>]+>/g, ' ')).split(/\s+/).filter(Boolean).length;
+};
+const guideTitle = (g) => plain(guideSource(g).title);
+const guideUpdated = (g) => g.updated ?? g.published;
+
+// Cards that link to guides: on an app's page, on the guides index and under each guide.
+const guideCards = (list, path, topic = true) => `<ul class="guide-cards">${list
+  .map(
+    (g) => `
+          <li class="guide-card reveal">${topic ? `<p class="guide-topic">${esc(guides.es.topics[g.topic][1])}</p>` : ''}<h3><a href="${rel(path, guidePath(g))}">${esc(guideTitle(g))}</a></h3><p>${esc(g.card)}</p></li>`
+  )
+  .join('')}
+        </ul>`;
+
+// The menu of the guides: their topics on the index. They are in Spanish only, so there is no language switch.
+const guideNav = (path) => {
+  const index = path === guides.paths.es ? '' : rel(path, guides.paths.es);
+  return Object.values(guides.es.topics).map(([id, name]) => [`${index}#${id}`, name]);
+};
+
+function guidePage(g) {
+  const lang = 'es';
+  const t = guides[lang];
+  const path = guidePath(g);
+  const url = SITE_URL + path;
+  const index = rel(path, guides.paths[lang]);
+  const app = guideApp(g);
+  const p = app[lang];
+  const src = guideSource(g);
+  const title = plain(src.title);
+  const { body: marked, toc } = legalMarkup(src.body, src.title, path);
+  const body = guideLinks(marked, path);
+  const contents = legalToc(t, toc);
+  const faq = guideFaq(src.body);
+  const [topicId, topicName] = t.topics[g.topic];
+  const related = g.related.map((s) => guides.list.find((x) => x.slug === s)).filter(Boolean);
+  const updated = guideUpdated(g);
+  // The same store buttons and "notify me" link as the app's own page.
+  const allLive = Object.values(app.stores).every((s) => s.status === 'live');
+  const notifyLink = hasLiveStore(app) && !allLive && p.notify ? `<a class="inline-link" href="${p.notify}">${esc(p.notifyLabel)}</a>` : '';
+  return (
+    head({
+      lang,
+      title: g.title,
+      description: g.description,
+      path,
+      alternates: { [lang]: path },
+      og: `guides-${lang}`,
+      bg: guides.bg,
+      ld: {
+        '@graph': [
+          {
+            '@type': 'Article',
+            headline: title,
+            description: g.description,
+            url,
+            mainEntityOfPage: url,
+            inLanguage: lang,
+            datePublished: g.published,
+            dateModified: updated,
+            wordCount: guideWords(g),
+            image: `${SITE_URL}assets/img/og/guides-${lang}.jpg`,
+            author: { '@type': 'Organization', name: 'Tutos App', url: SITE_URL },
+            publisher: organization,
+            isPartOf: { '@type': 'CollectionPage', name: t.headline, url: SITE_URL + guides.paths[lang] },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: t.navLabel, item: SITE_URL + guides.paths[lang] },
+              { '@type': 'ListItem', position: 2, name: title, item: url },
+            ],
+          },
+          ...(faq.length
+            ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]
+            : []),
+        ],
+      },
+    }) +
+    nav({ lang, path, theme: 't-home page-guide', items: guideNav(path), other: null, cta: { href: index, label: t.navCta }, onHome: false }) +
+    `
+    <main id="main" class="legal guide">
+      <article>
+        <header class="wrap legal-head guide-head">
+          <nav class="crumbs" aria-label="${t.crumbs}"><ol><li><a href="${index}">${esc(t.navLabel)}</a></li><li><a href="${index}#${topicId}">${esc(topicName)}</a></li></ol></nav>
+          <h1>${src.title}</h1>
+          <p class="guide-answer">${guideLinks(src.answer, path)}</p>
+          <p class="legal-updated">${t.updated}: <time datetime="${updated}">${legalDate(updated, lang)}</time></p>
+        </header>
+        <div class="wrap legal-grid${contents ? '' : ' single'}">${contents}
+          <div class="legal-body guide-body">
+${body.trim()}
+          </div>
+        </div>
+      </article>
+
+      <section class="wrap guide-related" aria-labelledby="related-h">
+        <h2 id="related-h">${t.related}</h2>
+        ${guideCards(related, path)}
+        <p><a class="text-link" href="${index}">${esc(t.all)} ${icons.arrow}</a></p>
+      </section>
+
+      <aside class="wrap guide-app ${app.theme}" aria-labelledby="guide-app-h">
+        <div class="guide-app-card">
+          <p class="app-mark"><img class="app-icon" src="${rel(path, app.icon)}" alt="" width="48" height="48" loading="lazy"><span>${esc(app.name)}</span></p>
+          <h2 id="guide-app-h">${esc(p.guideCta[0])}</h2>
+          <p class="guide-app-line">${esc(p.guideCta[1])}</p>
+          <div class="launch" role="note"><p class="launch-tag">${esc(p.launch[0])}</p><p class="launch-text">${esc(p.launch[1])}</p></div>
+          ${availability(app, lang, notifyLink)}
+          <p><a class="text-link" href="${rel(path, app.paths[lang])}">${esc(t.appMore(app.name))} ${icons.arrow}</a></p>
+        </div>
+      </aside>
+    </main>` +
+    footer({ lang, path })
+  );
+}
+
+// The guides index: every guide, by topic.
+function guidesIndexPage() {
+  const lang = 'es';
+  const t = guides[lang];
+  const path = guides.paths[lang];
+  const url = SITE_URL + path;
+  const appLinks = list(lang, [...new Set(guides.list.map(guideApp))].map((a) => `<a class="inline-link" href="${rel(path, a.paths[lang])}">${esc(a.name)}</a>`));
+  return (
+    head({
+      lang,
+      title: t.title,
+      description: t.description,
+      path,
+      alternates: guides.paths,
+      og: `guides-${lang}`,
+      bg: guides.bg,
+      ld: {
+        '@type': 'CollectionPage',
+        name: t.headline,
+        description: t.description,
+        url,
+        inLanguage: lang,
+        publisher: organization,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: guides.list.length,
+          itemListElement: guides.list.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: guideTitle(g), url: SITE_URL + guidePath(g) })),
+        },
+      },
+    }) +
+    nav({ lang, path, theme: 't-home page-guide', items: guideNav(path), other: null, cta: { href: `#${Object.values(t.topics)[0][0]}`, label: t.indexCta }, onHome: false }) +
+    `
+    <main id="main" class="legal guides">
+      <header class="wrap legal-head guide-head">
+        ${kicker(0, t.eyebrow)}
+        <h1>${esc(t.headline)}</h1>
+        <p class="guide-answer">${esc(t.lead)}</p>
+      </header>
+${Object.entries(t.topics)
+  .map(
+    ([key, [id, name, line]]) => `
+      <section class="wrap guide-group" id="${id}" aria-labelledby="${id}-h">
+        <h2 id="${id}-h">${esc(name)}</h2>
+        <p class="guide-group-line">${esc(line)}</p>
+        ${guideCards(guides.list.filter((g) => g.topic === key), path, false)}
+      </section>`
+  )
+  .join('\n')}
+
+      <p class="wrap guide-apps-line">${t.appsLine(appLinks)}</p>
+    </main>` +
+    footer({ lang, path })
+  );
+}
+
 function notFoundPage() {
   // Served for any missing path, so it uses absolute URLs and cannot use relative ones.
   const base = SITE_URL;
@@ -2678,11 +3032,22 @@ for (const app of apps) for (const lang of langs) files[app.paths[lang] + 'index
 for (const app of apps) {
   for (const doc of legalDocs(app)) for (const lang of langs) files[legalPath(app, lang, doc) + 'index.html'] = legalPage(app, lang, doc);
 }
+for (const lang of langs) if (guides[lang]) files[guides.paths[lang] + 'index.html'] = guidesIndexPage();
+for (const g of guides.list) files[guidePath(g) + 'index.html'] = guidePage(g);
 files['404.html'] = notFoundPage();
 // GitHub ignores CNAME when publishing with Actions (the domain lives in the repo settings),
 // but it keeps the domain on record and works if the site is ever published from a branch.
 files['CNAME'] = `${DOMAIN}\n`;
-const allPaths = [home.paths, catalog.paths, services.paths, companyPrivacy.paths, ...apps.map((a) => a.paths), ...apps.flatMap((a) => legalDocs(a).map((doc) => legalAlternates(a, doc)))];
+const allPaths = [
+  home.paths,
+  catalog.paths,
+  services.paths,
+  companyPrivacy.paths,
+  ...apps.map((a) => a.paths),
+  ...apps.flatMap((a) => legalDocs(a).map((doc) => legalAlternates(a, doc))),
+  guides.paths,
+  ...guides.list.map((g) => ({ es: guidePath(g) })),
+];
 files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${allPaths
@@ -2776,6 +3141,36 @@ function run() {
     }
   }
 
+  // The guides: each has its text, a topic, an app with a Spanish launch message and its guide copy,
+  // related guides that exist, a title and a description that fit, the length of a real answer and no emoji.
+  const slugs = new Set();
+  if (guides.es.title.length > 70) problems.push(`guides index: title over 70 characters`);
+  if (!existsSync(join(ROOT, 'assets/img/og/guides-es.jpg'))) problems.push('guides: missing image site/assets/img/og/guides-es.jpg (npm run og)');
+  for (const g of guides.list) {
+    const name = `guide ${g.slug}`;
+    if (!/^[a-z0-9-]+$/.test(g.slug)) problems.push(`${name}: slug must be lowercase letters, digits and dashes`);
+    if (slugs.has(g.slug)) problems.push(`${name}: slug is used twice`);
+    slugs.add(g.slug);
+    if (!guides.es.topics[g.topic]) problems.push(`${name}: topic must be one of ${Object.keys(guides.es.topics).join(', ')}`);
+    for (const k of ['title', 'description', 'card', 'published']) if (!g[k]) problems.push(`${name}: missing ${k}`);
+    for (const k of ['published', 'updated']) if (g[k] && !/^\d{4}-\d{2}-\d{2}$/.test(g[k])) problems.push(`${name}: ${k} must be a YYYY-MM-DD date`);
+    if (g.title?.length > 70) problems.push(`${name}: title is ${g.title.length} characters, over 70`);
+    if (g.description?.length < 50 || g.description?.length > 160) problems.push(`${name}: description is ${g.description?.length} characters, not 50 to 160`);
+    const app = guideApp(g);
+    if (!app) problems.push(`${name}: unknown app ${g.app}`);
+    else {
+      if (app.es?.launch?.length !== 2) problems.push(`${name}: ${app.id} needs its es launch message for the block at the end`);
+      if (app.es?.guides?.length !== 2) problems.push(`${name}: ${app.id} needs es guides: [title, line] for the section that links to its guides`);
+      if (app.es?.guideCta?.length !== 2) problems.push(`${name}: ${app.id} needs es guideCta: [title, line] for the block at the end`);
+    }
+    if (!g.related?.length) problems.push(`${name}: needs related guides`);
+    for (const r of g.related || []) if (r === g.slug || !guides.list.some((x) => x.slug === r)) problems.push(`${name}: related guide ${r} does not exist`);
+    const words = guideWords(g);
+    if (words < GUIDE_WORDS[0] || words > GUIDE_WORDS[1]) problems.push(`${name}: ${words} words, not ${GUIDE_WORDS[0]} to ${GUIDE_WORDS[1]}`);
+    const { title, answer, body } = guideSource(g);
+    if (/\p{Extended_Pictographic}/u.test(title + answer + body + g.title + g.description + g.card)) problems.push(`${name}: has an emoji`);
+  }
+
   if (check && !launchPriceActive) problems.push(`LAUNCH_PRICE_UNTIL ${LAUNCH_PRICE_UNTIL} has passed: extend it or remove the launch price`);
 
   for (const [name, body] of Object.entries(files)) {
@@ -2837,6 +3232,9 @@ function run() {
 // Every legal page, for the tests: its path, language, app and document.
 const legalPages = apps.flatMap((app) => legalDocs(app).flatMap((doc) => langs.map((lang) => ({ path: legalPath(app, lang, doc), lang, app, doc }))));
 
-export { apps, featured, home, catalog, services, companyPrivacy, workItems, legalPages, run, CONTACT_ENDPOINT, COMPANY, DOMAIN, SITE_URL, EMAIL, WHATSAPP };
+// Every guide, for the tests: its path, its app, its title and the questions it shows.
+const guidePages = guides.list.map((g) => ({ path: guidePath(g), guide: g, app: guideApp(g), title: guideTitle(g), faq: guideFaq(guideSource(g).body) }));
+
+export { apps, featured, home, catalog, services, companyPrivacy, guides, guidePages, workItems, legalPages, run, CONTACT_ENDPOINT, COMPANY, DOMAIN, SITE_URL, EMAIL, WHATSAPP };
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) run();

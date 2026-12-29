@@ -1,7 +1,8 @@
 // Draws the social-share images of the home, the catalogue and the services page
 // (site/assets/img/og/home-es.jpg, home-en.jpg, apps-es.jpg, apps-en.jpg, services-es.jpg and
 // services-en.jpg, 1200 × 630) from the same data as the site:
-// each page's eyebrow and headline, and one icon per app. It also draws the images of any app that
+// each page's eyebrow and headline, and one icon per app. The guides, in Spanish only, get
+// guides-es.jpg the same way, with the icons of the apps they lead to. It also draws the images of any app that
 // does not have its own yet (og/<id>-es.jpg and -en.jpg: its icon, name, tagline and headline, in
 // its color); an app's existing images are kept, so delete them first to redraw them after changing
 // its name, tagline or headline.
@@ -12,14 +13,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
-import { apps, home, catalog, services, DOMAIN } from './build.mjs';
+import { apps, home, catalog, services, guides, DOMAIN } from './build.mjs';
 
 const SITE = fileURLToPath(new URL('../site/', import.meta.url));
 const file = (p) => pathToFileURL(join(SITE, p)).href;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const rich = (s) => esc(s).replace(/\*([^*]+)\*([.,!?]?)/g, '<em>$1$2</em>');
 
-const page = (lang, copy, app) => `<!doctype html>
+const page = (lang, copy, app, shown = apps) => `<!doctype html>
 <html lang="${lang}">
 <meta charset="utf-8">
 <style>
@@ -48,7 +49,7 @@ const page = (lang, copy, app) => `<!doctype html>
       ? `<div class="app"><img src="${file(app.icon)}" alt=""><div><b>${esc(app.name)}</b><span>${esc(copy.category)}</span></div></div>`
       : `<div><p class="eyebrow">${esc(copy.eyebrow)}</p><h1>${rich(copy.headline)}</h1></div>`}
     <div class="foot">
-      ${app ? `<h1>${rich(copy.headline)}</h1>` : `<div class="icons">${apps.map((a) => `<img src="${file(a.icon)}" alt="">`).join('')}</div>`}
+      ${app ? `<h1>${rich(copy.headline)}</h1>` : `<div class="icons">${shown.map((a) => `<img src="${file(a.icon)}" alt="">`).join('')}</div>`}
       <div class="domain">${DOMAIN}</div>
     </div>
   </div>
@@ -61,12 +62,14 @@ const browser = await chromium.launch({ channel: 'chrome' });
 try {
   const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   const jobs = [['home', home], ['apps', catalog], ['services', services]].flatMap(([name, source]) => ['es', 'en'].map((lang) => [name, lang, source[lang]]));
+  const guideApps = apps.filter((a) => guides.list.some((g) => g.app === a.id));
+  jobs.push(...Object.keys(guides.paths).map((lang) => ['guides', lang, guides[lang], undefined, guideApps]));
   for (const app of apps) for (const lang of ['es', 'en']) {
     if (!existsSync(join(SITE, `assets/img/og/${app.id}-${lang}.jpg`))) jobs.push([app.id, lang, app[lang], app]);
   }
-  for (const [name, lang, copy, app] of jobs) {
+  for (const [name, lang, copy, app, shown] of jobs) {
     const html = join(dir, `${name}-${lang}.html`);
-    writeFileSync(html, page(lang, copy, app));
+    writeFileSync(html, page(lang, copy, app, shown));
     await tab.goto(pathToFileURL(html).href);
     await tab.evaluate(() => document.fonts.ready);
     const out = join(SITE, `assets/img/og/${name}-${lang}.jpg`);
