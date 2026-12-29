@@ -1051,8 +1051,23 @@ const guidePath = (g) => `${guides.paths.es}${g.slug}/`;
 const guideApp = (g) => apps.find((a) => a.id === g.app);
 // The guides an app's Spanish page links to: the ones that lead to it.
 const guidesOf = (app) => guides.list.filter((g) => g.app === app.id);
-// Only a guide with a topic, an app with its Spanish copy and related guides that exist becomes a
-// page; run() reports what the others lack.
+// The text of a guide, read once: its <h1> title, its answer paragraph and the rest, as written in
+// guides/<slug>.html.
+const guideSources = new Map();
+function guideSource(g) {
+  if (!guideSources.has(g.slug)) {
+    const file = join(GUIDES_DIR, `${g.slug}.html`);
+    if (!existsSync(file)) throw new Error(`guide ${g.slug}: missing guides/${g.slug}.html`);
+    const raw = readFileSync(file, 'utf8');
+    const m = raw.match(/^<h1>([\s\S]*?)<\/h1>\n<p>([\s\S]*?)<\/p>\n/);
+    if (!m) throw new Error(`guides/${g.slug}.html must start with its <h1> title and then its answer paragraph`);
+    guideSources.set(g.slug, { title: m[1], answer: m[2], body: raw.slice(m[0].length) });
+  }
+  return guideSources.get(g.slug);
+}
+
+// Only a guide with its text, a topic, an app with its Spanish copy, related guides that exist and
+// real dates becomes a page; run() reports what the others lack.
 const guideProblems = [];
 guides.list = guides.list.filter((g) => {
   const name = `guide ${g.slug}`;
@@ -1067,6 +1082,14 @@ guides.list = guides.list.filter((g) => {
   }
   if (!g.related?.length) found.push(`${name}: needs related guides`);
   for (const r of g.related || []) if (r === g.slug || !guides.list.some((x) => x.slug === r)) found.push(`${name}: related guide ${r} does not exist`);
+  if (!g.published) found.push(`${name}: missing published`);
+  for (const k of ['published', 'updated'])
+    if (g[k] && (!/^\d{4}-\d{2}-\d{2}$/.test(g[k]) || Number.isNaN(Date.parse(`${g[k]}T00:00:00Z`)))) found.push(`${name}: ${k} must be a YYYY-MM-DD date`);
+  try {
+    guideSource(g);
+  } catch (e) {
+    found.push(e.message);
+  }
   guideProblems.push(...found);
   return !found.length;
 });
@@ -2810,21 +2833,6 @@ function catalogPage(lang) {
 // The id of the section on an app's page that links to its guides.
 const GUIDES_ID = 'guias';
 
-// The text of a guide, read once: its <h1> title, its answer paragraph and the rest, as written in
-// guides/<slug>.html.
-const guideSources = new Map();
-function guideSource(g) {
-  if (!guideSources.has(g.slug)) {
-    const file = join(GUIDES_DIR, `${g.slug}.html`);
-    if (!existsSync(file)) throw new Error(`guide ${g.slug}: missing guides/${g.slug}.html`);
-    const raw = readFileSync(file, 'utf8');
-    const m = raw.match(/^<h1>([\s\S]*?)<\/h1>\n<p>([\s\S]*?)<\/p>\n/);
-    if (!m) throw new Error(`guides/${g.slug}.html must start with its <h1> title and then its answer paragraph`);
-    guideSources.set(g.slug, { title: m[1], answer: m[2], body: raw.slice(m[0].length) });
-  }
-  return guideSources.get(g.slug);
-}
-
 // guide:<slug> links become relative links. An unknown slug stays as written, and the link check in run() reports it.
 const guideLinks = (html, path) =>
   html.replace(/href="guide:([a-z0-9-]+)(#[^"]*)?"/g, (all, slug, frag = '') => {
@@ -3171,8 +3179,7 @@ function run() {
     if (!/^[a-z0-9-]+$/.test(g.slug)) problems.push(`${name}: slug must be lowercase letters, digits and dashes`);
     if (slugs.has(g.slug)) problems.push(`${name}: slug is used twice`);
     slugs.add(g.slug);
-    for (const k of ['title', 'description', 'card', 'published']) if (!g[k]) problems.push(`${name}: missing ${k}`);
-    for (const k of ['published', 'updated']) if (g[k] && !/^\d{4}-\d{2}-\d{2}$/.test(g[k])) problems.push(`${name}: ${k} must be a YYYY-MM-DD date`);
+    for (const k of ['title', 'description', 'card']) if (!g[k]) problems.push(`${name}: missing ${k}`);
     if (g.title?.length > 70) problems.push(`${name}: title is ${g.title.length} characters, over 70`);
     if (g.description?.length < 50 || g.description?.length > 160) problems.push(`${name}: description is ${g.description?.length} characters, not 50 to 160`);
     const words = guideWords(g);
