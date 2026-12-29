@@ -180,4 +180,39 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://tutosapp.co/roast-interview/es/terminos/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tutosapp.co/roast-interview/terms/"/>
   </url>
+  <url>
+    <loc>https://tutosapp.co/guias/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tutosapp.co/guias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tutosapp.co/guias/"/>
+  </url>
+  <url>
+    <loc>https://tutosapp.co/guias/hoja-de-vida-sin-experiencia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tutosapp.co/guias/hoja-de-vida-sin-experiencia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tutosapp.co/guias/hoja-de-vida-sin-experiencia/"/>
+  </url>
+  <url>
+    <loc>https://tutosapp.co/guias/que-quitar-de-la-hoja-de-vida/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tutosapp.co/guias/que-quitar-de-la-hoja-de-vida/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tutosapp.co/guias/que-quitar-de-la-hoja-de-vida/"/>
+  </url>
+  <url>
+    <loc>https://tutosapp.co/guias/perfil-profesional-hoja-de-vida/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tutosapp.co/guias/perfil-profesional-hoja-de-vida/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tutosapp.co/guias/perfil-profesional-hoja-de-vida/"/>
+  </url>
+  <url>
+    <loc>https://tutosapp.co/guias/adaptar-hoja-de-vida-a-la-oferta/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tutosapp.co/guias/adaptar-hoja-de-vida-a-la-oferta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tutosapp.co/guias/adaptar-hoja-de-vida-a-la-oferta/"/>
+  </url>
+  <url>
+    <loc>https://tutosapp.co/guias/hablame-de-ti-entrevista/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tutosapp.co/guias/hablame-de-ti-entrevista/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tutosapp.co/guias/hablame-de-ti-entrevista/"/>
+  </url>
+  <url>
+    <loc>https://tutosapp.co/guias/preguntas-al-final-de-la-entrevista/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tutosapp.co/guias/preguntas-al-final-de-la-entrevista/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tutosapp.co/guias/preguntas-al-final-de-la-entrevista/"/>
+  </url>
 </urlset>

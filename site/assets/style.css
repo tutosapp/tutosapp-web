@@ -2461,6 +2461,238 @@ h2 em {
   }
 }
 
+/* ---------- Guides: hoja de vida and job interview, in Spanish ----------
+   The same reading column and table of contents as the legal pages, with the answer under the
+   title, before and after examples, cards that link guides to each other, and a quiet block for
+   the app at the end, in that app's colors. */
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 0;
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  list-style: none;
+}
+
+.crumbs li + li::before {
+  margin-right: 8px;
+  content: "/";
+}
+
+.crumbs a {
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.crumbs a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-head h1 {
+  max-width: 26ch;
+}
+
+.guide-answer {
+  max-width: 46rem;
+  margin-top: 20px;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  line-height: 1.55;
+}
+
+.guide-answer a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-body :is(.before, .after, .example) {
+  padding: 16px 18px;
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+}
+
+.guide-body .after {
+  border-color: color-mix(in srgb, var(--good) 55%, transparent);
+  box-shadow: inset 4px 0 0 var(--good);
+}
+
+.guide-body .example {
+  box-shadow: inset 4px 0 0 var(--accent-text);
+}
+
+.guide-body .compare {
+  display: grid;
+  gap: 10px;
+}
+
+.guide-body .tag {
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.guide-body .after .tag {
+  color: var(--good);
+}
+
+.guide-body .example .tag {
+  color: var(--accent-text);
+}
+
+.guide-body h3 + p {
+  margin-top: 0.35em;
+}
+
+.guide-related,
+.guide-app {
+  padding-top: clamp(56px, 8vw, 96px);
+}
+
+.guide-related h2,
+.guide-group h2 {
+  font-family: var(--font);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.guide-related > p:last-child {
+  margin-top: 14px;
+}
+
+.guide-group {
+  padding-top: clamp(40px, 6vw, 72px);
+}
+
+.guide-group-line {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.guide-cards {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  margin: 22px 0 0;
+  list-style: none;
+}
+
+.guide-card {
+  position: relative;
+  padding: 20px 22px 22px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  transition: border-color 0.2s, translate 0.25s var(--ease);
+}
+
+.guide-card:hover {
+  border-color: var(--accent-text);
+  translate: 0 -2px;
+}
+
+.guide-card h3 {
+  font-family: var(--font);
+  font-size: 1.14rem;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: -0.015em;
+}
+
+/* The whole card is the link to the guide, and the title is what a screen reader reads. */
+.guide-card h3 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: inherit;
+}
+
+.guide-card p:last-child {
+  margin-top: 8px;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.guide-topic {
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--accent-text);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.all-guides {
+  margin-top: 14px;
+}
+
+.guide-app-card {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  max-width: 46rem;
+  padding: clamp(22px, 3vw, 32px);
+  color: var(--text);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 24px;
+}
+
+.guide-app .guide-app-card h2 {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+.guide-app-line {
+  max-width: 38em;
+  color: var(--muted);
+}
+
+.guide-app .launch {
+  max-width: 100%;
+}
+
+.guide-app .launch-tag {
+  font-size: 0.82rem;
+}
+
+.guide-app .launch-text {
+  font-size: 1.02rem;
+}
+
+.guide-apps-line {
+  padding-top: clamp(48px, 7vw, 80px);
+  color: var(--muted);
+}
+
+@media (min-width: 760px) {
+  .guide-body .compare {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .guide-cards {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
 /* ---------- Services: "We build your app" ---------- */
 
 .facts {

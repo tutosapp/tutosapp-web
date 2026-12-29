@@ -7,12 +7,14 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { apps, featured, home, catalog, services } from '../scripts/build.mjs';
+import { apps, featured, home, catalog, services, guides, guidePages } from '../scripts/build.mjs';
 
 const SITE = 'https://tutosapp.co/';
 const pages = [...readFileSync(new URL('../site/sitemap.xml', import.meta.url), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   ([, loc]) => '/' + loc.slice(SITE.length)
 );
+// The guides are in Spanish only: their pages name one language plus x-default; every other page names two.
+const oneLanguage = new Set([...Object.values(guides.paths), ...guidePages.map((g) => g.path)].map((p) => '/' + p));
 const name = (path) => path.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
 const STILL = '.reveal, .stage, .ask-card, .hero-bg, .studio-steps li { animation: none !important; }';
 // The images on screen. The closed app switcher's icons load lazily, once it opens, and
@@ -90,7 +92,7 @@ for (const path of pages) {
       expect(['es', 'en']).toContain(layout.lang);
       expect(layout.canonical).toBe(SITE + path.slice(1));
       expect(layout.ogUrl).toBe(layout.canonical);
-      expect(layout.hreflang).toBe(3);
+      expect(layout.hreflang).toBe(oneLanguage.has(path) ? 2 : 3);
       expect(layout.title.length).toBeLessThanOrEqual(70);
       expect(layout.description.length).toBeGreaterThan(50);
       expect(problems).toEqual([]);
