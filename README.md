@@ -207,7 +207,7 @@ Los datos de cada guía (dirección, tema, app, fecha, título, descripción, la
 
 Reglas del texto, las mismas de todo lo que se publica de estas apps: que no parezca hecho por IA (llano, humano, concreto, sin emojis ni frases de relleno); tono de ayuda, no de regaño; "hoja de vida" primero y "CV" como segunda forma; para cualquier persona de habla hispana, no para un país; ninguna cifra sin fuente; ningún testimonio ni persona inventada presentada como real (los ejemplos dicen que son ejemplos); no prometer que se consigue empleo; la app entra solo al final.
 
-Para agregar una guía: su entrada en `guides.list`, su archivo en `guides/`, y se corre `node scripts/build.mjs`. `--check` falla si a una guía le falta su archivo, su tema, su app (con su mensaje de lanzamiento y sus textos de guías) o una guía relacionada, si el título pasa de 70 caracteres, si la descripción no tiene entre 50 y 160, si tiene menos de 600 o más de 1.000 palabras o si tiene un emoji.
+Para agregar una guía: su entrada en `guides.list`, su archivo en `guides/`, y se corre `node scripts/build.mjs`. `--check` falla si a una guía le falta su archivo, su tema, su app (con su mensaje de lanzamiento y sus textos de guías) o una guía relacionada, si no tiene su fecha de publicación o una fecha no es `AAAA-MM-DD`, si el título pasa de 70 caracteres, si la descripción no tiene entre 50 y 160, si tiene menos de 600 o más de 1.000 palabras o si tiene un emoji.
 
 ## Dominio
 
